@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { BusinessVisitInfo } from "@/components/business-visit-info";
 import { MetaViewContent } from "@/components/meta-view-content";
 import { VehicleDetailGallery } from "@/components/vehicle-detail-gallery";
-import { getPublicLineUrl, publicLineOaId } from "@/lib/contact-info";
+import { getVehicleAppointmentUrl } from "@/lib/contact-info";
 import { getPublicVehicle, VehicleDataUnavailableError } from "@/lib/vehicle-data";
 import { relatedVehicles, vehicleMetaDescription } from "@/lib/vehicle-presentation";
 
@@ -61,7 +61,8 @@ export default async function VehiclePage({ params }: { params: Promise<{ identi
 
   const { vehicle, vehicles } = lookup;
   const phone = process.env.NEXT_PUBLIC_SHOP_PHONE || "0840079122";
-  const lineUrl = getPublicLineUrl();
+  const vehicleUrl = `https://www.pdcarcenter.com/cars/${encodeURIComponent(vehicle.slug)}`;
+  const lineUrl = getVehicleAppointmentUrl(vehicle, vehicleUrl);
   const gallery = vehicle.photos.length
     ? vehicle.photos
     : vehicle.coverImageUrl
@@ -73,7 +74,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ identi
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": ["Product", "Vehicle"],
-    "@id": `https://www.pdcarcenter.com/cars/${encodeURIComponent(vehicle.slug)}#vehicle`,
+    "@id": `${vehicleUrl}#vehicle`,
     name: vehicle.title,
     description,
     image: gallery.map((photo) => photo.url),
@@ -89,7 +90,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ identi
       price: vehicle.salePrice,
       priceCurrency: "THB",
       availability: vehicle.status === "available" ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-      url: `https://www.pdcarcenter.com/cars/${encodeURIComponent(vehicle.slug)}`,
+      url: vehicleUrl,
       seller: { "@id": "https://www.pdcarcenter.com/#business" }
     } : undefined
   };
@@ -129,13 +130,13 @@ export default async function VehiclePage({ params }: { params: Promise<{ identi
             <small>เป็นข้อมูลประมาณการจากรายการรถ ไม่ใช่คำรับรองผลอนุมัติ โปรดสอบถามเงื่อนไขล่าสุดกับร้าน</small>
           </div> : null}
           <p className="contact-context">{vehicle.status === "reserved"
-            ? <>รถคันนี้ติดจอง กรุณาแจ้งรหัส <strong>{vehicle.carId}</strong> เพื่อตรวจสถานะล่าสุดหรือฝากความสนใจ</>
-            : <>โทรหรือเปิด LINE แล้วแจ้งรหัส <strong>{vehicle.carId}</strong> เพื่อสอบถามข้อมูลและนัดดูรถ</>}
-            <small>ปุ่ม LINE เปิดโปรไฟล์ร้านและไม่ส่งข้อความอัตโนมัติ</small>
+            ? <>รถคันนี้ติดจอง ฝากความสนใจหรือสอบถามคิวกับร้านได้</>
+            : <>นัดดูรถกับร้านผ่าน LINE หรือโทรแจ้งรหัส <strong>{vehicle.carId}</strong></>}
+            <small>เมื่อเปิด LINE บนมือถือ จะมีข้อมูลรถให้พร้อมส่ง เพิ่มวันและเวลาที่สะดวกได้เลย</small>
           </p>
           <div className="detail-actions">
             <a className="primary-action full" href={`tel:${phone}`} data-analytics="phone_click" data-analytics-car={vehicle.carId}><Phone size={19} />สอบถามรถคันนี้ {phone}</a>
-            <a className="line-action full" href={lineUrl} target="_blank" rel="noopener noreferrer" data-analytics="line_click" data-analytics-car={vehicle.carId}><MessageCircle size={19} />เปิด LINE {publicLineOaId}</a>
+            <a className="line-action full" href={lineUrl} target="_blank" rel="noopener noreferrer" data-analytics="line_click" data-analytics-car={vehicle.carId}><MessageCircle size={19} />นัดดูรถทาง LINE</a>
           </div>
           <BusinessVisitInfo compact />
         </aside>
@@ -168,7 +169,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ identi
 
       <div className="mobile-sticky-actions" aria-label="ติดต่อสอบถามรถคันนี้">
         <a href={`tel:${phone}`} data-analytics="phone_click" data-analytics-car={vehicle.carId}><Phone size={18} />โทร · {vehicle.carId}</a>
-        <a href={lineUrl} target="_blank" rel="noopener noreferrer" data-analytics="line_click" data-analytics-car={vehicle.carId}><MessageCircle size={18} />LINE · {vehicle.carId}</a>
+        <a href={lineUrl} target="_blank" rel="noopener noreferrer" data-analytics="line_click" data-analytics-car={vehicle.carId}><MessageCircle size={18} />นัดดูรถทาง LINE</a>
       </div>
     </main>
   );
