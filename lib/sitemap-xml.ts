@@ -15,7 +15,10 @@ function validDate(value?: string) {
 export function sitemapXml(vehicles: PublicVehicleListing[]) {
   const pages: Array<{ url: string; changeFrequency: string; priority: string; lastModified?: string; image?: string }> = [
     { url: `${baseUrl}/`, changeFrequency: "daily", priority: "1.0" },
+    { url: `${baseUrl}/cars`, changeFrequency: "daily", priority: "0.9", lastModified: "2026-12-10T00:00:00.000Z" },
     { url: `${baseUrl}/sell-car`, changeFrequency: "weekly", priority: "0.9" },
+    { url: `${baseUrl}/about`, changeFrequency: "monthly", priority: "0.6", lastModified: "2026-12-10T00:00:00.000Z" },
+    { url: `${baseUrl}/videos`, changeFrequency: "weekly", priority: "0.5", lastModified: "2026-12-10T00:00:00.000Z" },
     { url: `${baseUrl}/articles`, changeFrequency: "daily", priority: "0.8" },
     ...vehicles.map((vehicle) => ({
       url: `${baseUrl}/cars/${encodeURIComponent(vehicle.slug)}`,

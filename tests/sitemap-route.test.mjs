@@ -28,5 +28,8 @@ test("sitemap escapes content and includes available and reserved public vehicle
   assert.match(body, /reserved%20%26%20special/);
   assert.match(body, /photo\?a=1&amp;b=2/);
   assert.match(body, /2026-10-30T12:00:00.000Z/);
-  assert.equal((body.match(/<url>/g) || []).length, 5);
+  assert.equal((body.match(/<url>/g) || []).length, 8);
+  assert.match(body, /\/cars</);
+  assert.match(body, /\/about</);
+  assert.match(body, /\/videos</);
 });

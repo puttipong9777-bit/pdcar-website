@@ -4,8 +4,10 @@ import { ArrowDownUp, ArrowUpRight, CarFront, ChevronLeft, ChevronRight, Gauge, 
 import Image from "next/image";
 import Link from "next/link";
 import { type PointerEvent as ReactPointerEvent, useEffect, useMemo, useRef, useState } from "react";
+import { financeEligibilityText, financeInstallmentNote } from "@/lib/business-info";
 import { brandKey, catalogBrands, isExplicitCashOnly, catalogQuery, defaultCatalogFilters, filterCatalog, getCatalogPhotos, parseCatalogQuery, type CatalogFilters, type CatalogSort } from "@/lib/vehicle-catalog";
 import type { PublicVehicleListing } from "@/lib/types";
+import { vehiclePublicHeading } from "@/lib/vehicle-presentation";
 import { trackSiteEvent } from "@/components/site-analytics";
 
 const number = new Intl.NumberFormat("th-TH");
@@ -106,7 +108,7 @@ function VehicleCard({ vehicle }: { vehicle: PublicVehicleListing }) {
       </div>
       <div className="catalog-card-body">
         <div className="catalog-card-topline"><span>{vehicle.carId}</span>{vehicle.featured ? <span className="catalog-featured">ร้านแนะนำ</span> : null}</div>
-        <h3><Link href={href}>{vehicle.title}</Link></h3>
+        <h3><Link href={href}>{vehiclePublicHeading(vehicle)}</Link></h3>
         <div className="catalog-specs">
           <span className="catalog-spec-year">ปีรุ่น {vehicle.year}</span>
           {vehicle.mileage !== undefined ? <span className="catalog-spec-mileage"><Gauge size={15} />{number.format(vehicle.mileage)} กม.</span> : null}
@@ -117,7 +119,7 @@ function VehicleCard({ vehicle }: { vehicle: PublicVehicleListing }) {
           <div><small>ราคาขาย</small><strong>{vehicle.salePrice !== undefined ? <>{number.format(vehicle.salePrice)} <span>บาท</span></> : "สอบถามราคา"}</strong></div>
           <Link href={href} className="catalog-open" aria-label={`ดูรายละเอียด ${vehicle.title}`}><ArrowUpRight size={23} /></Link>
         </div>
-        <p className="catalog-installment">{isExplicitCashOnly(vehicle) ? "ขายเงินสดเท่านั้น" : vehicle.monthlyPayment !== undefined ? <><span>ผ่อน {number.format(vehicle.monthlyPayment)} บ./เดือน</span>{financeAssumptions ? <small>โดยประมาณ: {financeAssumptions}</small> : null}</> : "สอบถามเงื่อนไขการซื้อกับร้าน"}</p>
+        <p className="catalog-installment">{isExplicitCashOnly(vehicle) ? "ขายเงินสดเท่านั้น" : vehicle.monthlyPayment !== undefined ? <><span>ผ่อน {number.format(vehicle.monthlyPayment)} บ./เดือน</span>{financeAssumptions ? <small>โดยประมาณ: {financeAssumptions}</small> : null}<small>{financeEligibilityText} {financeInstallmentNote}</small></> : "สอบถามเงื่อนไขการซื้อกับร้าน"}</p>
       </div>
     </article>
   );

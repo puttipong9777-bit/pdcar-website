@@ -1,15 +1,8 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { runInNewContext } from "node:vm";
-import ts from "typescript";
+import { loadTs } from "./helpers/load-ts.mjs";
 
-// Execute the pure TypeScript catalog helpers without adding a test dependency.
-const source = readFileSync(new URL("../lib/vehicle-catalog.ts", import.meta.url), "utf8");
-const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } });
-const context = { exports: {} };
-runInNewContext(outputText, context);
-const { brandKey, catalogBrands, isExplicitCashOnly, catalogQuery, filterCatalog, getCatalogPhotos, parseCatalogQuery, defaultCatalogFilters } = context.exports;
+const { brandKey, catalogBrands, isExplicitCashOnly, catalogQuery, filterCatalog, getCatalogPhotos, parseCatalogQuery, defaultCatalogFilters } = loadTs("lib/vehicle-catalog.ts");
 const makeVehicle = (fields) => Object.freeze({ carId: "TEST", slug: "test", status: "available", brand: "Toyota", model: "Yaris", title: "Toyota Yaris", year: 2020, photos: [], featured: false, updatedAt: "2026-01-01", ...fields });
 const vehicles = Object.freeze([
   makeVehicle({ carId: "A", salePrice: 500000, year: 2023, featured: true }),

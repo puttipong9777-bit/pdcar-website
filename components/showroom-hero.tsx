@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowDown, ArrowUpRight, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { useRef } from "react";
+import { getPublicLineUrl, publicLineOaId } from "@/lib/contact-info";
+import { homeHeroHeading, homeHeroLead, homeHeroTagline } from "@/lib/discovery-content";
 
 export function ShowroomHero({ count }: { count?: number }) {
   const photo = useRef<HTMLDivElement>(null);
@@ -11,14 +12,14 @@ export function ShowroomHero({ count }: { count?: number }) {
   return (
     <section className="discovery-hero" id="showroom" aria-labelledby="showroom-title">
       <div className="discovery-copy">
-        <p className="discovery-kicker"><span /> PD CAR CENTER / NAKHON PATHOM</p>
-        <h1 id="showroom-title">คันที่ใช่<br /><span>ในจังหวะของคุณ</span></h1>
-        <p className="discovery-description">รถมือสองที่คุณเลือกได้อย่างมั่นใจ<br />ดูภาพจริง ราคา และรายละเอียดจากหน้าร้าน</p>
+        <p className="discovery-kicker"><span /> พี.ดี.คาร์เซ็นเตอร์ · นครปฐม</p>
+        <h1 id="showroom-title">{homeHeroHeading}</h1>
+        <p className="discovery-tagline">{homeHeroTagline}</p>
+        <p className="discovery-description">{homeHeroLead}</p>
         <div className="discovery-actions">
-          <a className="primary-action" href="#inventory">เลือกรถในร้าน <ArrowDown size={19} /></a>
-          <Link className="discovery-sell" href="/sell-car">มีรถอยากขาย <ArrowUpRight size={18} /></Link>
+          <a className="primary-action" href="#inventory">ดูรถในร้าน <ArrowDown size={19} /></a>
+          <a className="line-action" href={getPublicLineUrl()} target="_blank" rel="noopener noreferrer" data-analytics="line_click">นัดดูรถทาง LINE {publicLineOaId} <MessageCircle size={18} /></a>
         </div>
-        <div className="discovery-proof"><ShieldCheck size={18} /><span>ข้อมูลชัดเจน · คุยกับร้านได้โดยตรง</span></div>
       </div>
       <div
         ref={photo}

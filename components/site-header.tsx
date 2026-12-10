@@ -7,11 +7,11 @@ import { useState } from "react";
 import { getPublicLineUrl, publicLineOaId } from "@/lib/contact-info";
 
 const navigation = [
-  ["หน้าแรก", "/#showroom"],
-  ["รถในร้าน", "/#inventory"],
-  ["วิดีโอ", "/#videos"],
-  ["บทความ", "/#articles"],
-  ["เกี่ยวกับเรา", "/#about"]
+  ["หน้าแรก", "/"],
+  ["รถในร้าน", "/cars"],
+  ["วิดีโอ", "/videos"],
+  ["บทความ", "/articles"],
+  ["เกี่ยวกับเรา", "/about"]
 ] as const;
 
 export function SiteHeader() {

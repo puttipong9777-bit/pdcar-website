@@ -1,4 +1,5 @@
 import type { PublicVehicleListing, PublicVehicleStatus } from "./types";
+import { vehiclePublicHeading } from "./vehicle-presentation";
 
 export type CatalogSort = "recommended" | "price-asc" | "price-desc" | "year-desc";
 export type CatalogFilters = { query: string; brand: string; year: string; maxPrice: string; status: "all" | PublicVehicleStatus; sort: CatalogSort };
@@ -58,7 +59,7 @@ export function getCatalogPhotos(vehicle: PublicVehicleListing): string[] {
 export function filterCatalog(vehicles: PublicVehicleListing[], filters: CatalogFilters): PublicVehicleListing[] {
   const needle = filters.query.trim().toLocaleLowerCase("th-TH");
   const filtered = vehicles.filter((vehicle) => {
-    const haystack = [vehicle.carId, vehicle.title, vehicle.brand, vehicle.model, vehicle.variant, vehicle.year].filter(Boolean).join(" ").toLocaleLowerCase("th-TH");
+    const haystack = [vehicle.carId, vehicle.title, vehiclePublicHeading(vehicle), vehicle.brand, vehicle.model, vehicle.variant, vehicle.year].filter(Boolean).join(" ").toLocaleLowerCase("th-TH");
     return (filters.status === "all" || vehicle.status === filters.status)
       && (filters.brand === "all" || brandKey(vehicle.brand) === brandKey(filters.brand))
       && (filters.year === "all" || String(vehicle.year) === filters.year)
