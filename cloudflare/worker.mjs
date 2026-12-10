@@ -4,7 +4,11 @@ import { runArticleSchedule } from "./scheduled.mjs";
 const worker = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.hostname === "pdcarcenter.com" || (url.hostname === "www.pdcarcenter.com" && url.protocol !== "https:")) {
+    // Wrangler local dev presents the custom domain over plain HTTP and rewrites
+    // any https Location back to that same HTTP URL, so the redirect would loop.
+    // Real Cloudflare requests include cf-ray; keep the https redirect for those.
+    const localDev = !request.headers.get("cf-ray");
+    if (!localDev && (url.hostname === "pdcarcenter.com" || (url.hostname === "www.pdcarcenter.com" && url.protocol !== "https:"))) {
       url.hostname = "www.pdcarcenter.com";
       url.protocol = "https:";
       url.port = "";
