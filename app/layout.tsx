@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import { GoogleAnalytics } from "@/components/google-analytics";
 import { MetaPixel } from "@/components/meta-pixel";
 import { SiteAnalytics } from "@/components/site-analytics";
 import { SiteHeader } from "@/components/site-header";
 import { businessJsonLd } from "@/lib/business-info";
+import { readGaMeasurementId } from "@/lib/google-analytics";
 import { homePageDescription, homePageTitle } from "@/lib/discovery-content";
 import "./globals.css";
 
@@ -42,6 +44,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const trackVisits = process.env.SITE_ENV !== "preview" && (host === "www.pdcarcenter.com" || host === "pdcarcenter.com");
   const trackSiteAnalytics = trackVisits && process.env.SITE_ANALYTICS_ENABLED === "true";
   const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID || "690571535487780";
+  const gaMeasurementId = trackVisits ? await readGaMeasurementId() : "";
   const structuredData = businessJsonLd();
 
   return (
@@ -49,6 +52,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
         {trackVisits ? <MetaPixel pixelId={metaPixelId} /> : null}
+        {trackVisits && gaMeasurementId ? <GoogleAnalytics measurementId={gaMeasurementId} /> : null}
         <SiteAnalytics enabled={trackSiteAnalytics} />
         <SiteHeader />
         {children}

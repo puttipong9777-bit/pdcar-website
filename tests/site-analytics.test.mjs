@@ -96,6 +96,48 @@ test("browser tracking keeps a bounded first-touch campaign only for the current
   assert(values.has("pdcar.analytics.attribution.v1"));
 });
 
+test("GA4 receives the bounded events and a failed keepalive fetch falls back to sendBeacon", async () => {
+  const beacons = [];
+  const gtagCalls = [];
+  const values = new Map();
+  const fakeWindow = {
+    sessionStorage: { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) },
+    location: { pathname: "/", search: "" },
+    gtag: (...args) => { gtagCalls.push(args); }
+  };
+  const client = loadTs("components/site-analytics.tsx", {
+    react: { useEffect: () => {}, useRef: (current) => ({ current }) },
+    "next/navigation": { usePathname: () => "/" }
+  }, {
+    window: fakeWindow,
+    document: { documentElement: { dataset: { siteAnalytics: "enabled" } } },
+    crypto: { randomUUID },
+    URLSearchParams,
+    fetch: () => Promise.reject(new Error("offline")),
+    navigator: { sendBeacon: (url, body) => { beacons.push({ url, body }); return true; } }
+  });
+  client.trackSiteEvent("page_view", undefined, "/");
+  client.trackSiteEvent("phone_click", "PD0002", undefined, "sticky_bar");
+  client.trackSiteEvent("line_click", "PD0002", undefined, "header");
+  client.trackSiteEvent("vehicle_view", "PD0002");
+  client.trackSiteEvent("gallery_swipe", "PD0002", undefined, "not a placement");
+  await new Promise((resolveWait) => setTimeout(resolveWait, 0));
+  assert.equal(gtagCalls.some((call) => call[1] === "page_view"), false);
+  assert.deepEqual(gtagCalls[0], ["event", "phone_click", { car_id: "PD0002", placement: "sticky_bar" }]);
+  assert.deepEqual(gtagCalls[1], ["event", "line_click", { car_id: "PD0002", placement: "header" }]);
+  assert.deepEqual(gtagCalls[2], ["event", "vehicle_view", { car_id: "PD0002" }]);
+  assert.deepEqual(gtagCalls[3], ["event", "gallery_swipe", { car_id: "PD0002" }]);
+  assert.equal(beacons.length, 5);
+  assert.equal(beacons[1].url, "/api/analytics/collect");
+  assert.equal(beacons[1].body.type, "application/json");
+  const phone = JSON.parse(await beacons[1].body.text());
+  assert.equal(phone.eventName, "phone_click");
+  assert.equal(phone.carId, "PD0002");
+  assert.equal(phone.path, "/");
+  assert.equal(phone.placement, undefined);
+  assert.deepEqual(Object.keys(phone).sort(), ["carId", "eventId", "eventName", "path", "sessionId"]);
+});
+
 test("analytics requires fresh UUID identifiers and does not accept extra identity fields", () => {
   const input = {
     eventId: randomUUID(), sessionId: "not-a-uuid", eventName: "page_view", path: "/", email: "person@example.com"

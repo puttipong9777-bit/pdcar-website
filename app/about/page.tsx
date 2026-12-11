@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BusinessNap } from "@/components/business-nap";
+import { ContactText } from "@/components/contact-text";
 import { StandardBenefits } from "@/components/standard-benefits";
 import { financeEligibilityText } from "@/lib/business-info";
 import { onSiteViewingProvinces } from "@/lib/discovery-content";
@@ -22,7 +23,7 @@ export default function AboutPage() {
       <p className="eyebrow">ABOUT</p>
       <h1>เกี่ยวกับพี.ดี.คาร์เซ็นเตอร์ (PD Car Center)</h1>
       <p>พี.ดี.คาร์เซ็นเตอร์ (PD Car Center) เป็นเต็นท์รถมือสองที่ ต.โพรงมะเดื่อ อ.เมืองนครปฐม ดูรถพร้อมขาย รูปจริงและราคาบนเว็บไซต์ได้ก่อนนัดชม</p>
-      <p>เปิดทุกวัน 08:00–17:00 น. นอกเวลาทำการ นัดชมรถล่วงหน้าได้ถึง 19:00 น. เฉพาะเมื่อนัดหมายกับร้านแล้ว ติดต่อทาง LINE @pdcar หรือโทร 084-007-9122 ไม่มีแบบฟอร์มบนเว็บไซต์</p>
+      <p><ContactText text="เปิดทุกวัน 08:00–17:00 น. นอกเวลาทำการ นัดชมรถล่วงหน้าได้ถึง 19:00 น. เฉพาะเมื่อนัดหมายกับร้านแล้ว ติดต่อทาง LINE @pdcar หรือโทร 084-007-9122 ไม่มีแบบฟอร์มบนเว็บไซต์" placement="inline" /></p>
       <h2>บริการสำหรับผู้ซื้อ</h2>
       <p>ร้านจัดไฟแนนซ์ทั่วประเทศและจัดส่งรถทั่วประเทศ {financeEligibilityText} จัดส่งฟรีภายในระยะที่กำหนด ส่วนค่าใช้จ่ายอื่นสอบถามร้าน</p>
       <h2>บริการสำหรับผู้ขาย</h2>

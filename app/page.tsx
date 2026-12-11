@@ -18,6 +18,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { BusinessNap } from "@/components/business-nap";
 import { CatalogBrowser } from "@/components/catalog-browser";
+import { ContactText } from "@/components/contact-text";
+import { MobileContactBar } from "@/components/mobile-contact-bar";
 import { StandardBenefits } from "@/components/standard-benefits";
 import { VehicleStories } from "@/components/vehicle-stories";
 import { ShowroomHero } from "@/components/showroom-hero";
@@ -86,7 +88,7 @@ export default async function HomePage() {
           <span>{countLabel}</span>
         </div>
         {!inventoryAvailable ? <div className="setup-notice" role="status"><strong>{result.message}</strong><span>ยังยืนยันจำนวนและสถานะรถไม่ได้ในขณะนี้ กรุณาลองโหลดหน้าใหม่ภายหลัง หรือติดต่อร้านเพื่อตรวจสอบรถที่สนใจ</span></div> : null}
-        {inventoryAvailable ? <CatalogBrowser vehicles={result.vehicles} /> : <div className="inventory-unavailable-actions"><a className="phone-action" href={`tel:${businessPhoneTel}`} data-analytics="phone_click"><Phone size={18} />โทรตรวจสอบสต็อก {businessPhoneDisplay}</a><a className="line-action" href={lineUrl} target="_blank" rel="noopener noreferrer" data-analytics="line_click"><MessageCircle size={18} />เปิด LINE {publicLineOaId}</a></div>}
+        {inventoryAvailable ? <CatalogBrowser vehicles={result.vehicles} /> : <div className="inventory-unavailable-actions"><a className="phone-action" href={`tel:${businessPhoneTel}`} data-analytics="phone_click" data-analytics-placement="inline"><Phone size={18} />โทรตรวจสอบสต็อก {businessPhoneDisplay}</a><a className="line-action" href={lineUrl} target="_blank" rel="noopener noreferrer" data-analytics="line_click" data-analytics-placement="inline"><MessageCircle size={18} />เปิด LINE {publicLineOaId}</a></div>}
       </section>
 
       <section className="buyer-service-section" aria-labelledby="finance-delivery-title">
@@ -96,7 +98,7 @@ export default async function HomePage() {
             <h2 id="finance-delivery-title">จัดไฟแนนซ์และจัดส่งรถทั่วประเทศ</h2>
           </div>
         </div>
-        <p>{homeFinanceLead}</p>
+        <p><ContactText text={homeFinanceLead} placement="inline" /></p>
         <p>{homeFinancePromo}</p>
       </section>
 
@@ -236,7 +238,7 @@ export default async function HomePage() {
           {homeFaqs.map(({ question, answer }) => (
             <details key={question}>
               <summary>{question}<ArrowRight size={18} /></summary>
-              <p>{answer}</p>
+              <p><ContactText text={answer} placement="faq" /></p>
             </details>
           ))}
         </div>
@@ -249,8 +251,8 @@ export default async function HomePage() {
           <p>กำลังหารถมือสองในนครปฐม</p>
           <h2>นัดดูรถกับพี.ดี.คาร์เซ็นเตอร์</h2>
           <div className="contact-actions">
-            <a className="phone-action" href={`tel:${businessPhoneTel}`} data-analytics="phone_click"><Phone size={19} />{businessPhoneDisplay}</a>
-            <a className="line-action" href={lineUrl} target="_blank" rel="noopener noreferrer" data-analytics="line_click">นัดดูรถทาง LINE {publicLineOaId} <ArrowRight size={18} /></a>
+            <a className="phone-action" href={`tel:${businessPhoneTel}`} data-analytics="phone_click" data-analytics-placement="contact_band"><Phone size={19} />{businessPhoneDisplay}</a>
+            <a className="line-action" href={lineUrl} target="_blank" rel="noopener noreferrer" data-analytics="line_click" data-analytics-placement="contact_band">นัดดูรถทาง LINE {publicLineOaId} <ArrowRight size={18} /></a>
           </div>
         </div>
       </section>
@@ -270,11 +272,12 @@ export default async function HomePage() {
         </div>
         <div className="footer-contact">
           <strong>ติดต่อเรา</strong>
-          <a href={`tel:${businessPhoneTel}`} data-analytics="phone_click"><Phone size={16} />{businessPhoneDisplay}</a>
-          <a href={lineUrl} target="_blank" rel="noopener noreferrer" data-analytics="line_click"><MessageCircle size={16} />LINE {publicLineOaId}</a>
+          <a href={`tel:${businessPhoneTel}`} data-analytics="phone_click" data-analytics-placement="footer"><Phone size={16} />{businessPhoneDisplay}</a>
+          <a href={lineUrl} target="_blank" rel="noopener noreferrer" data-analytics="line_click" data-analytics-placement="footer"><MessageCircle size={16} />LINE {publicLineOaId}</a>
           <p><MapPin size={16} />{businessAddressLine}</p>
         </div>
       </footer>
+      <MobileContactBar label="ติดต่อพี.ดี.คาร์เซ็นเตอร์" />
     </main>
   );
 }

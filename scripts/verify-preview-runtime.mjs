@@ -203,7 +203,7 @@ try {
   assert.match(html, /Honda City จองแล้ว ข้อมูลสังเคราะห์/);
   assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
   assert.doesNotMatch(html, /<meta name="robots" content="index, follow"/);
-  assert.doesNotMatch(html, /connect\.facebook\.net|fbevents\.js|data-site-analytics="enabled"/);
+  assert.doesNotMatch(html, /connect\.facebook\.net|fbevents\.js|data-site-analytics="enabled"|googletagmanager\.com|gtag\/js|G-X5LVSEFQVV/);
 
   const detail = await fetch(`${base}/cars/pdpreview1`);
   assert.equal(detail.status, 200);

@@ -31,6 +31,32 @@ function sessionAttribution(): AnalyticsAttribution {
   }
 }
 
+const ga4EventNames = new Set<AnalyticsEventName>(["vehicle_view", "gallery_swipe", "phone_click", "line_click"]);
+
+function placementParam(value: string | undefined) {
+  if (!value || !/^[a-z0-9_]{1,40}$/.test(value)) return undefined;
+  return value;
+}
+
+function forwardToGa4(eventName: AnalyticsEventName, carId?: string, placement?: string) {
+  if (!ga4EventNames.has(eventName) || typeof window.gtag !== "function") return;
+  const params: Record<string, string> = {};
+  if (carId) params.car_id = carId;
+  const safePlacement = placementParam(placement);
+  if (safePlacement) params.placement = safePlacement;
+  window.gtag("event", eventName, params);
+}
+
+function sendCollect(body: string) {
+  try {
+    if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
+      navigator.sendBeacon("/api/analytics/collect", new Blob([body], { type: "application/json" }));
+    }
+  } catch {
+    // Analytics must never interrupt a visitor's browsing session.
+  }
+}
+
 function currentVehicleForContact(): string | undefined {
   // Read the rendered page at click time, not a remembered vehicle from a previous route.
   // During navigation the URL can change before the old page disappears, so require
@@ -46,8 +72,9 @@ function currentVehicleForContact(): string | undefined {
   return page.dataset.analyticsVehicle;
 }
 
-export function trackSiteEvent(eventName: AnalyticsEventName, carId?: string, explicitPath?: string) {
+export function trackSiteEvent(eventName: AnalyticsEventName, carId?: string, explicitPath?: string, placement?: string) {
   if (typeof window === "undefined" || document.documentElement.dataset.siteAnalytics !== "enabled") return;
+  forwardToGa4(eventName, carId, placement);
   const payload = {
     eventId: crypto.randomUUID(),
     sessionId: sessionId(),
@@ -56,12 +83,13 @@ export function trackSiteEvent(eventName: AnalyticsEventName, carId?: string, ex
     ...(carId ? { carId } : {}),
     ...sessionAttribution()
   };
+  const body = JSON.stringify(payload);
   void fetch("/api/analytics/collect", {
     method: "POST",
     keepalive: true,
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload)
-  }).catch(() => undefined);
+    body
+  }).catch(() => sendCollect(body));
 }
 
 export function SiteAnalytics({ enabled }: { enabled: boolean }) {
@@ -81,7 +109,12 @@ export function SiteAnalytics({ enabled }: { enabled: boolean }) {
       const eventName = target?.dataset.analytics as AnalyticsEventName | undefined;
       if (!eventName || !target) return;
       const contactEvent = eventName === "phone_click" || eventName === "line_click";
-      trackSiteEvent(eventName, target.dataset.analyticsCar || (contactEvent ? currentVehicleForContact() : undefined));
+      trackSiteEvent(
+        eventName,
+        target.dataset.analyticsCar || (contactEvent ? currentVehicleForContact() : undefined),
+        undefined,
+        target.dataset.analyticsPlacement
+      );
     };
     document.addEventListener("click", handleClick, { capture: true });
     return () => document.removeEventListener("click", handleClick, { capture: true });

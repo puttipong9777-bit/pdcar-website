@@ -30,6 +30,7 @@
   "vars": {
     "SITE_ENV": "production",
     "SITE_ANALYTICS_ENABLED": "true",
+    "NEXT_PUBLIC_GA_MEASUREMENT_ID": "G-X5LVSEFQVV",
     "SITE_ADMIN_ENABLED": "true",
     "VEHICLE_MEDIA_TIMEOUT_MS": "10000",
     "ADMIN_SITE_URL": "https://www.pdcarcenter.com",

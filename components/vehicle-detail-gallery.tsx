@@ -3,14 +3,16 @@
 import { ChevronLeft, ChevronRight, Expand, Images, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { trackSiteEvent } from "@/components/site-analytics";
 import type { PublicVehiclePhoto } from "@/lib/types";
 
-export function VehicleDetailGallery({ title, photos }: { title: string; photos: PublicVehiclePhoto[] }) {
+export function VehicleDetailGallery({ title, photos, carId }: { title: string; photos: PublicVehiclePhoto[]; carId?: string }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   const pointerStart = useRef<number | null>(null);
+  const previousIndex = useRef<number | null>(null);
   const count = photos.length;
   const isOpen = activeIndex !== null;
 
@@ -20,6 +22,17 @@ export function VehicleDetailGallery({ title, photos }: { title: string; photos:
     opener.current = button;
     setActiveIndex(index);
   };
+
+  useEffect(() => {
+    if (activeIndex === null) {
+      previousIndex.current = null;
+      return;
+    }
+    if (previousIndex.current !== null && previousIndex.current !== activeIndex) {
+      trackSiteEvent("gallery_swipe", carId, undefined, "gallery");
+    }
+    previousIndex.current = activeIndex;
+  }, [activeIndex, carId]);
 
   useEffect(() => {
     if (!isOpen) return;

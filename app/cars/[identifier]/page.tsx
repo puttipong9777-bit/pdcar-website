@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { BusinessNap } from "@/components/business-nap";
 import { MetaViewContent } from "@/components/meta-view-content";
 import { StandardBenefits } from "@/components/standard-benefits";
+import { ContactText } from "@/components/contact-text";
 import { VehicleDetailGallery } from "@/components/vehicle-detail-gallery";
 import { financeEligibilityText, financeInstallmentNote, businessPhoneDisplay, businessPhoneTel } from "@/lib/business-info";
 import { getVehicleAppointmentUrl } from "@/lib/contact-info";
@@ -134,7 +135,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ identi
 
       <div className="detail-layout">
         <section className="gallery" aria-label={`รูปภาพ ${vehicle.title}`}>
-          <VehicleDetailGallery title={vehicle.title} photos={gallery} />
+          <VehicleDetailGallery title={vehicle.title} photos={gallery} carId={vehicle.carId} />
         </section>
 
         <aside className="vehicle-summary">
@@ -169,10 +170,10 @@ export default async function VehiclePage({ params }: { params: Promise<{ identi
             <small>เมื่อเปิด LINE บนมือถือ จะมีข้อมูลรถให้พร้อมส่ง เพิ่มวันและเวลาที่สะดวกได้เลย</small>
           </p>
           <div className="detail-actions">
-            <a className="primary-action full" href={`tel:${businessPhoneTel}`} data-analytics="phone_click" data-analytics-car={vehicle.carId}><Phone size={19} />สอบถามรถคันนี้ {businessPhoneDisplay}</a>
-            <a className="line-action full" href={lineUrl} target="_blank" rel="noopener noreferrer" data-analytics="line_click" data-analytics-car={vehicle.carId}><MessageCircle size={19} />นัดดูรถทาง LINE</a>
+            <a className="primary-action full" href={`tel:${businessPhoneTel}`} data-analytics="phone_click" data-analytics-car={vehicle.carId} data-analytics-placement="card"><Phone size={19} />สอบถามรถคันนี้ {businessPhoneDisplay}</a>
+            <a className="line-action full" href={lineUrl} target="_blank" rel="noopener noreferrer" data-analytics="line_click" data-analytics-car={vehicle.carId} data-analytics-placement="card"><MessageCircle size={19} />นัดดูรถทาง LINE</a>
           </div>
-          <p className="vehicle-visit-line">พร้อมชมที่ นครปฐม ต.โพรงมะเดื่อ นัดล่วงหน้าทาง LINE {`@pdcar`} หรือโทร {businessPhoneDisplay}</p>
+          <p className="vehicle-visit-line"><ContactText carId={vehicle.carId} placement="inline" text={`พร้อมชมที่ นครปฐม ต.โพรงมะเดื่อ นัดล่วงหน้าทาง LINE @pdcar หรือโทร ${businessPhoneDisplay}`} /></p>
         </aside>
       </div>
 
@@ -206,8 +207,8 @@ export default async function VehiclePage({ params }: { params: Promise<{ identi
       <BusinessNap id="vehicle-visit" heading="ที่ตั้งร้านสำหรับนัดดูรถ" />
 
       <div className="mobile-sticky-actions" aria-label="ติดต่อสอบถามรถคันนี้">
-        <a href={`tel:${businessPhoneTel}`} data-analytics="phone_click" data-analytics-car={vehicle.carId}><Phone size={18} />โทร · {vehicle.carId}</a>
-        <a href={lineUrl} target="_blank" rel="noopener noreferrer" data-analytics="line_click" data-analytics-car={vehicle.carId}><MessageCircle size={18} />นัดดูรถทาง LINE</a>
+        <a href={`tel:${businessPhoneTel}`} data-analytics="phone_click" data-analytics-car={vehicle.carId} data-analytics-placement="sticky_bar"><Phone size={18} />โทร · {vehicle.carId}</a>
+        <a href={lineUrl} target="_blank" rel="noopener noreferrer" data-analytics="line_click" data-analytics-car={vehicle.carId} data-analytics-placement="sticky_bar"><MessageCircle size={18} />นัดดูรถทาง LINE</a>
       </div>
     </main>
   );
