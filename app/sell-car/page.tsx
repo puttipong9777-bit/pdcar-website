@@ -17,6 +17,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { BusinessNap } from "@/components/business-nap";
+import { ContactText } from "@/components/contact-text";
 import { businessPhoneDisplay, businessPhoneTel } from "@/lib/business-info";
 import { getPublicLineUrl, publicLineOaId } from "@/lib/contact-info";
 import { onSiteViewingProvinces, sellCarFaqPageSchema, sellCarFaqs, sellPageDescription, sellPageHeading, sellPageTitle } from "@/lib/discovery-content";
@@ -39,11 +40,11 @@ export const metadata: Metadata = {
   }
 };
 
-function SellActions({ lineUrl }: { lineUrl: string }) {
+function SellActions({ lineUrl, placement }: { lineUrl: string; placement: string }) {
   return (
     <div className="sell-hero-actions">
-      <a className="line-action" href={lineUrl} target="_blank" rel="noopener noreferrer" data-analytics="line_click"><MessageCircle size={19} />ส่งรูปประเมินทาง LINE</a>
-      <a className="phone-action" href={`tel:${businessPhoneTel}`} data-analytics="phone_click"><Phone size={19} />โทรหาร้าน {businessPhoneDisplay}</a>
+      <a className="line-action" href={lineUrl} target="_blank" rel="noopener noreferrer" data-analytics="line_click" data-analytics-placement={placement}><MessageCircle size={19} />ส่งรูปประเมินทาง LINE</a>
+      <a className="phone-action" href={`tel:${businessPhoneTel}`} data-analytics="phone_click" data-analytics-placement={placement}><Phone size={19} />โทรหาร้าน {businessPhoneDisplay}</a>
     </div>
   );
 }
@@ -87,8 +88,8 @@ export default function SellCarPage() {
             <div>
               <p className="hero-kicker"><span />รับซื้อรถมือสอง · นครปฐม</p>
               <h1>{sellPageHeading}</h1>
-              <p>พี.ดี.คาร์เซ็นเตอร์ (PD Car Center) รับซื้อรถมือสองในนครปฐม เริ่มจากส่งยี่ห้อ รุ่น ปี เลขไมล์ และรูปรถทาง LINE {publicLineOaId} หรือโทร {businessPhoneDisplay} เพื่อประเมินเบื้องต้น แล้วค่อยนัดตรวจรถจริงเมื่อพร้อมขาย ประเมินเบื้องต้นฟรี ไม่มีค่าใช้จ่าย</p>
-              <SellActions lineUrl={lineUrl} />
+              <p><ContactText placement="hero" text={`พี.ดี.คาร์เซ็นเตอร์ (PD Car Center) รับซื้อรถมือสองในนครปฐม เริ่มจากส่งยี่ห้อ รุ่น ปี เลขไมล์ และรูปรถทาง LINE ${publicLineOaId} หรือโทร ${businessPhoneDisplay} เพื่อประเมินเบื้องต้น แล้วค่อยนัดตรวจรถจริงเมื่อพร้อมขาย ประเมินเบื้องต้นฟรี ไม่มีค่าใช้จ่าย`} /></p>
+              <SellActions lineUrl={lineUrl} placement="hero" />
             </div>
             <aside className="sell-quick-card">
               <span>ข้อมูลที่ควรส่ง</span>
@@ -119,7 +120,7 @@ export default function SellCarPage() {
         <div className="sell-process-grid">
           <article>
             <span>01</span><Camera /><h3>ส่งข้อมูลรถ</h3>
-            <p>ส่งยี่ห้อ รุ่น รุ่นย่อย ปีจดทะเบียน เลขไมล์ สี จังหวัดที่รถอยู่ รูปด้านหน้า หลัง ซ้าย ขวา และภายใน รูปหน้าปัดเลขไมล์ ตำหนิที่เห็นชัด สถานะเล่มทะเบียน และยอดไฟแนนซ์โดยประมาณ ทาง LINE {publicLineOaId} หรือโทร {businessPhoneDisplay}</p>
+            <p><ContactText placement="inline" text={`ส่งยี่ห้อ รุ่น รุ่นย่อย ปีจดทะเบียน เลขไมล์ สี จังหวัดที่รถอยู่ รูปด้านหน้า หลัง ซ้าย ขวา และภายใน รูปหน้าปัดเลขไมล์ ตำหนิที่เห็นชัด สถานะเล่มทะเบียน และยอดไฟแนนซ์โดยประมาณ ทาง LINE ${publicLineOaId} หรือโทร ${businessPhoneDisplay}`} /></p>
           </article>
           <article>
             <span>02</span><Banknote /><h3>ประเมินเบื้องต้น</h3>
@@ -134,7 +135,7 @@ export default function SellCarPage() {
             <p>เมื่อตกลงกันแล้ว ทางร้านแจ้งว่าโอนเงินภายใน 30 นาทีเมื่อเอกสารครบ รายการเอกสารตอนซื้อขายจริง [รอร้านยืนยัน: รายการเอกสาร]</p>
           </article>
         </div>
-        <SellActions lineUrl={lineUrl} />
+        <SellActions lineUrl={lineUrl} placement="inline" />
       </section>
 
       <section className="sell-copy-section">
@@ -184,7 +185,7 @@ export default function SellCarPage() {
 
       <section className="sell-copy-section" id="service-area">
         <h2>พื้นที่รับซื้อรถ</h2>
-        <p>พี.ดี.คาร์เซ็นเตอร์ (PD Car Center) รับซื้อรถทั่วประเทศ และมีบริการดูรถด่วนถึงที่ในจังหวัดใกล้เคียง รัศมีประมาณ 200 กม. จากนครปฐม เช่น {onSiteViewingProvinces} ส่งข้อมูลรถทาง LINE {publicLineOaId} หรือโทร {businessPhoneDisplay} เพื่อประเมินเบื้องต้น</p>
+        <p><ContactText placement="inline" text={`พี.ดี.คาร์เซ็นเตอร์ (PD Car Center) รับซื้อรถทั่วประเทศ และมีบริการดูรถด่วนถึงที่ในจังหวัดใกล้เคียง รัศมีประมาณ 200 กม. จากนครปฐม เช่น ${onSiteViewingProvinces} ส่งข้อมูลรถทาง LINE ${publicLineOaId} หรือโทร ${businessPhoneDisplay} เพื่อประเมินเบื้องต้น`} /></p>
         <p>รับซื้อรถคือทั่วประเทศ ดูรถด่วนถึงที่คือจังหวัดใกล้เคียงในรัศมีประมาณ 200 กม. จากนครปฐม รายชื่อจังหวัดเป็นตัวอย่าง ไม่ใช่รายการครบ ร้านอยู่ที่ {`ต.โพรงมะเดื่อ เข้าซอยวัดโพรงมะเดื่อ หลังห้างแม็คโครนครปฐม 1 กิโลเมตร`}</p>
       </section>
 
@@ -213,7 +214,7 @@ export default function SellCarPage() {
           {sellCarFaqs.map(({ question, answer }) => (
             <details key={question}>
               <summary>{question}<ArrowRight size={18} /></summary>
-              <p>{answer}</p>
+              <p><ContactText text={answer} placement="faq" /></p>
             </details>
           ))}
         </div>
@@ -227,15 +228,15 @@ export default function SellCarPage() {
       <section className="sell-final-cta">
         <div>
           <p>มีข้อมูลรถพร้อมแล้ว?</p>
-          <h2>ส่งรูปประเมินทาง LINE {publicLineOaId} หรือโทร {businessPhoneDisplay}</h2>
+          <h2><ContactText placement="footer" text={`ส่งรูปประเมินทาง LINE ${publicLineOaId} หรือโทร ${businessPhoneDisplay}`} /></h2>
           <span>เปิด 08:00–17:00 น. และนัดดูรถเพิ่มเติมได้ถึง 19:00 น.</span>
         </div>
-        <SellActions lineUrl={lineUrl} />
+        <SellActions lineUrl={lineUrl} placement="footer" />
       </section>
 
       <div className="mobile-sticky-actions" aria-label="ติดต่อขายรถ">
-        <a href={`tel:${businessPhoneTel}`} data-analytics="phone_click"><Phone size={18} />โทรหาร้าน</a>
-        <a href={lineUrl} target="_blank" rel="noopener noreferrer" data-analytics="line_click"><MessageCircle size={18} />LINE {publicLineOaId}</a>
+        <a href={`tel:${businessPhoneTel}`} data-analytics="phone_click" data-analytics-placement="sticky_bar"><Phone size={18} />โทรหาร้าน</a>
+        <a href={lineUrl} target="_blank" rel="noopener noreferrer" data-analytics="line_click" data-analytics-placement="sticky_bar"><MessageCircle size={18} />LINE {publicLineOaId}</a>
       </div>
     </main>
   );

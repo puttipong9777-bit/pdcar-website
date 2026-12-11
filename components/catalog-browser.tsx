@@ -62,7 +62,7 @@ function VehicleCard({ vehicle }: { vehicle: PublicVehicleListing }) {
 
   const changePhoto = (direction: number) => {
     setGalleryUsed(true);
-    trackSiteEvent("gallery_swipe", vehicle.carId);
+    trackSiteEvent("gallery_swipe", vehicle.carId, undefined, "card");
     setPhotoIndex((current) => {
       const safeIndex = current < photos.length ? current : 0;
       return (safeIndex + direction + photos.length) % photos.length;

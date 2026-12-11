@@ -47,7 +47,7 @@ img, video { max-width: 100%; }
 .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
 .brand img { width: 58px; height: 46px; object-fit: cover; border-radius: 5px; }
 .brand span { display: flex; flex-direction: column; min-width: 0; }
-.brand strong { color: #fff; font-size: 17px; letter-spacing: -.02em; }
+.brand strong { min-width: 0; overflow: hidden; color: #fff; font-size: 17px; letter-spacing: -.02em; text-overflow: ellipsis; }
 .brand small { margin-top: 3px; color: #89a7cd; font-size: 9px; font-weight: 800; letter-spacing: .12em; white-space: nowrap; }
 .desktop-nav { display: flex; align-items: center; gap: clamp(14px, 1.7vw, 26px); color: #d4deeb; font-size: 12px; font-weight: 700; }
 .desktop-nav > a:not(.call-button):not(.header-line-button) { position: relative; padding-block: 10px; }
@@ -68,10 +68,11 @@ img, video { max-width: 100%; }
 .header-line-button { color: #fff; background: var(--green); }
 .sell-nav-link { color: var(--navy) !important; background: var(--gold); }
 .call-button:hover, .header-line-button:hover, .primary-action:hover, .secondary-action:hover, .phone-action:hover, .line-action:hover { transform: translateY(-2px); }
-.mobile-header-actions { display: none; align-items: center; gap: 7px; }
-.mobile-call, .mobile-line, .menu-toggle { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, .16); border-radius: 50%; color: #fff; background: rgba(255, 255, 255, .08); }
-.mobile-line { color: #fff; background: var(--green); }
-.menu-toggle { cursor: pointer; }
+.mobile-header-actions { display: none; align-items: center; gap: 6px; flex-shrink: 0; }
+.mobile-call, .mobile-line, .menu-toggle { height: 40px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, .16); color: #fff; background: rgba(255, 255, 255, .08); }
+.menu-toggle { width: 40px; flex-shrink: 0; border-radius: 50%; cursor: pointer; }
+.mobile-call, .mobile-line { gap: 4px; flex-shrink: 0; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 800; line-height: 1; white-space: nowrap; }
+.mobile-line { color: #fff; background: var(--green); border-color: transparent; }
 .mobile-navigation { display: none; }
 .mobile-menu-sell { color: var(--navy) !important; background: #fff4d9; }
 
@@ -492,7 +493,8 @@ img, video { max-width: 100%; }
   .brand { gap: 8px; }
   .brand img { width: 52px; height: 40px; }
   .brand strong { font-size: 15px; }
-  .mobile-call, .mobile-line, .menu-toggle { width: 44px; height: 44px; }
+  .menu-toggle { width: 40px; height: 40px; }
+  .mobile-call, .mobile-line { height: 40px; }
   .dealership-hero { min-height: 590px; align-items: flex-end; }
   .dealership-hero-image { object-position: 60% center; }
   .dealership-hero-inner { padding: 56px 17px 29px; }
@@ -561,9 +563,11 @@ img, video { max-width: 100%; }
   .related-vehicle-grid { grid-template-columns: 1fr; }
   .related-vehicle-image { min-height: 230px; }
   .monthly { max-width: 50%; }
+  .showroom-page { padding-bottom: 88px; }
+  .catalog-page { padding-bottom: 112px; }
   .detail-page { padding-bottom: 102px; }
   .mobile-sticky-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; position: fixed; right: 0; bottom: 0; left: 0; z-index: 150; padding: 9px 12px max(9px, env(safe-area-inset-bottom)); border-top: 1px solid rgba(255, 255, 255, .2); background: rgba(5, 18, 35, .97); box-shadow: 0 -10px 30px rgba(5, 18, 35, .22); backdrop-filter: blur(12px); }
-  .mobile-sticky-actions a { min-height: 46px; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: 5px; color: #fff; background: var(--blue); font-size: 11px; font-weight: 900; }
+  .mobile-sticky-actions a { min-height: 46px; display: flex; align-items: center; justify-content: center; gap: 6px; padding-inline: 6px; border-radius: 5px; color: #fff; background: var(--blue); font-size: 12px; font-weight: 900; line-height: 1.15; white-space: nowrap; }
   .mobile-sticky-actions a:last-child:not(:only-child) { background: var(--green); }
   .mobile-sticky-actions a:only-child { grid-column: 1 / -1; }
   .sell-page { padding-bottom: 72px; }
@@ -585,11 +589,25 @@ img, video { max-width: 100%; }
   .sell-faq-list summary { min-height: 74px; font-size: 14px; }
   .sell-final-cta { gap: 28px; padding: 48px 17px; }
   .sell-final-cta > div:last-child { width: 100%; flex-direction: column; }
-  .sell-final-cta a { width: 100%; }
+  .sell-final-cta .sell-hero-actions a { width: 100%; }
+}
+
+@media (max-width: 420px) {
+  .site-header { gap: 8px; padding-inline: 10px; }
+  .brand { gap: 6px; }
+  .brand img { width: 40px; height: 32px; }
+  .brand strong { font-size: 13px; }
+  .mobile-header-actions { gap: 4px; }
+  .mobile-call, .mobile-line { height: 36px; padding-inline: 8px; font-size: 11px; }
+  .menu-toggle { width: 36px; height: 36px; }
+  .mobile-sticky-actions a { font-size: 11px; gap: 4px; }
 }
 
 .buyer-service-section, .benefits-block, .sell-link-section, .faq-section, .catalog-page, .info-page {
   padding: clamp(48px, 7vw, 88px) max(22px, calc((100vw - 1210px) / 2));
+}
+@media (max-width: 600px) {
+  .catalog-page { padding-bottom: 112px; }
 }
 .buyer-service-section p, .info-page p, .sell-copy-section p { max-width: 78ch; color: var(--muted); line-height: 1.75; }
 .buyer-service-section h2, .benefits-block h2, .benefits-block h3, .faq-section h2, .catalog-page h1, .info-page h1, .info-page h2, .sell-copy-section h2, .nap-copy h2 {
@@ -615,6 +633,8 @@ img, video { max-width: 100%; }
 .catalog-page-heading, .info-page > .eyebrow { margin-bottom: 0; }
 .catalog-page .catalog-browser { margin-top: 18px; }
 .catalog-page-links a, .info-page a { color: var(--blue); font-weight: 800; }
+a.contact-mention { color: var(--blue); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.discovery-description a.contact-mention, .sell-page-hero a.contact-mention, .sell-final-cta a.contact-mention { color: #d6e6ff; }
 .not-found-links { display: flex; flex-wrap: wrap; gap: 12px; }
 .vehicle-breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; color: var(--muted); font-size: 13px; }
 .vehicle-breadcrumb a { color: var(--blue); font-weight: 800; }

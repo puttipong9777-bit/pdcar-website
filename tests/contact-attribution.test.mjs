@@ -53,6 +53,9 @@ test("global contact clicks inherit the current server-resolved vehicle without 
     assert.deepEqual(Object.keys(event).sort(), ["carId", "eventId", "eventName", "path", "sessionId"]);
   }
   assert.equal(h.click({ analytics: "phone_click", analyticsCar: "PD0002" }).carId, "PD0002");
+  const placed = h.click({ analytics: "line_click", analyticsPlacement: "sticky_bar", analyticsCar: "PD0002" });
+  assert.equal(placed.carId, "PD0002");
+  assert.equal("placement" in placed, false);
   assert.equal(h.click({ analytics: "gallery_swipe" }).carId, undefined);
 });
 

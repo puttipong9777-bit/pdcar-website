@@ -9,8 +9,9 @@
 .discovery-tagline { margin: 14px 0 0; color: #78adff; font-size: clamp(18px, 2vw, 24px); font-weight: 700; }
 .discovery-copy h1 > span { color: #78adff; }
 .discovery-description { margin: 23px 0 0; color: #b7c5d5; font-size: 16px; line-height: 1.8; }
-.discovery-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 22px; margin-top: 30px; }
-.discovery-actions .primary-action { min-height: 52px; padding-inline: 24px; gap: 24px; border-radius: 8px; background: #236bf1; box-shadow: none; }
+.discovery-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.discovery-actions .primary-action, .discovery-actions .phone-action, .discovery-actions .line-action { min-height: 52px; border-radius: 8px; }
+.discovery-actions .primary-action { padding-inline: 24px; gap: 24px; background: #236bf1; box-shadow: none; }
 .discovery-sell { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; font-size: 14px; }
 .discovery-sell:hover { color: #8bbaff; }
 .discovery-proof { display: flex; align-items: center; gap: 9px; margin-top: 38px; color: #8d9fb3; font-size: 13px; }
@@ -172,7 +173,8 @@
   .discovery-copy h1 { font-size: clamp(28px, 7vw, 40px); }
   .discovery-kicker { margin-bottom: 19px; font-size: 11px; }
   .discovery-description { margin-top: 16px; }
-  .discovery-actions { margin-top: 23px; }
+  .discovery-actions { align-items: stretch; flex-direction: column; gap: 10px; margin-top: 23px; }
+  .discovery-actions > a { width: 100%; }
   .discovery-proof { margin-top: 24px; }
   .discovery-photo { min-height: 260px; }
   .discovery-photo-caption { left: 22px; right: 160px; bottom: 24px; }

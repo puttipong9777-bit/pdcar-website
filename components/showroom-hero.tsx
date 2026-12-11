@@ -1,8 +1,10 @@
 "use client";
 
-import { ArrowDown, ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
+import { ArrowDown, ArrowUpRight, MapPin, MessageCircle, Phone } from "lucide-react";
 import Image from "next/image";
 import { useRef } from "react";
+import { ContactText } from "@/components/contact-text";
+import { businessPhoneDisplay, businessPhoneTel } from "@/lib/business-info";
 import { getPublicLineUrl, publicLineOaId } from "@/lib/contact-info";
 import { homeHeroHeading, homeHeroLead, homeHeroTagline } from "@/lib/discovery-content";
 
@@ -15,10 +17,11 @@ export function ShowroomHero({ count }: { count?: number }) {
         <p className="discovery-kicker"><span /> พี.ดี.คาร์เซ็นเตอร์ · นครปฐม</p>
         <h1 id="showroom-title">{homeHeroHeading}</h1>
         <p className="discovery-tagline">{homeHeroTagline}</p>
-        <p className="discovery-description">{homeHeroLead}</p>
+        <p className="discovery-description"><ContactText text={homeHeroLead} placement="hero" /></p>
         <div className="discovery-actions">
           <a className="primary-action" href="#inventory">ดูรถในร้าน <ArrowDown size={19} /></a>
-          <a className="line-action" href={getPublicLineUrl()} target="_blank" rel="noopener noreferrer" data-analytics="line_click">นัดดูรถทาง LINE {publicLineOaId} <MessageCircle size={18} /></a>
+          <a className="phone-action" href={`tel:${businessPhoneTel}`} data-analytics="phone_click" data-analytics-placement="hero"><Phone size={18} />โทร {businessPhoneDisplay}</a>
+          <a className="line-action" href={getPublicLineUrl()} target="_blank" rel="noopener noreferrer" data-analytics="line_click" data-analytics-placement="hero">นัดดูรถทาง LINE {publicLineOaId} <MessageCircle size={18} /></a>
         </div>
       </div>
       <div
