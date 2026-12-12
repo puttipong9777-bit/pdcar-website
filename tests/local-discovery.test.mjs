@@ -30,7 +30,45 @@ test("sell-car FAQ structured data comes from the same visible answers", () => {
   assert(sell.includes('href="/#articles"'));
   assert(sell.includes('href="#contact"'));
   assert.equal(sell.includes("<form"), false);
-  assert.equal(content.sellPageTitle, "รับซื้อรถมือสอง นครปฐม ส่งรูปประเมินทาง LINE | PD Car Center");
+  assert.equal(
+    content.sellPageTitle,
+    "รับซื้อรถมือสอง นครปฐม ขับมาขายที่ร้าน ประเมินฟรี LINE @pdcar | ปิดจบไม่เกิน 30 นาทีเมื่อเอกสารพร้อม"
+  );
+});
+
+test("sell-car drive-in copy uses the verified checklist and drops placeholders", () => {
+  const answers = content.sellCarFaqs.map((item) => `${item.question} ${item.answer}`).join("\n");
+  const sources = [sell, answers, content.sellPageTitle, content.sellPageDescription, content.sellPageHeading];
+  for (const source of sources) {
+    assert.equal(source.includes("รอร้านยืนยัน"), false);
+    assert.equal(source.includes("034-252-092"), false);
+    assert.equal(source.includes("ทันที"), false);
+  }
+  assert.equal(content.sellPageHeading, "รับซื้อรถมือสอง นครปฐม ขับมาขายที่ร้านพี.ดี.คาร์เซ็นเตอร์");
+  assert.match(content.sellPageDescription, /รับซื้อรถมือสอง นครปฐม/);
+  assert.match(content.sellPageDescription, /ขับมาขายที่ร้าน/);
+  assert.match(content.sellPageDescription, /ประเมินฟรีทาง LINE @pdcar/);
+  assert.match(content.sellPageDescription, /โอนเงินภายใน 30 นาทีเมื่อเอกสารครบ/);
+  assert.match(content.sellPageDescription, /ปิดจบรับเงินไม่เกิน 30 นาทีสำหรับรถที่เอกสารพร้อม/);
+  assert.deepEqual([...content.clearTitleSaleDocuments], ["บัตรประชาชนเท่านั้น"]);
+  assert.deepEqual([...content.financedSaleDocuments], ["บัตรประชาชน", "ทะเบียนบ้าน", "สัญญาเช่าซื้อรถใหม่ป้ายแดง"]);
+  assert.deepEqual([...content.saleDayAccessories], ["กุญแจสำรอง", "คู่มือรถ", "พ.ร.บ. หรือประกัน (ถ้ามี)", "เครื่องมือและยางอะไหล่ติดรถ"]);
+  assert.match(answers, /บัตรประชาชนเท่านั้น/);
+  assert.match(answers, /บัตรประชาชน, ทะเบียนบ้าน และสัญญาเช่าซื้อรถใหม่ป้ายแดง/);
+  assert.match(answers, /กุญแจสำรอง, คู่มือรถ, พ\.ร\.บ\. หรือประกัน \(ถ้ามี\), เครื่องมือและยางอะไหล่ติดรถ/);
+  assert.match(answers, /ขับมาขายที่ร้าน/);
+  assert.match(answers, /นัดเวลาเข้ามาก่อน/);
+  assert.match(answers, /ช่วยปิดไฟแนนซ์ให้/);
+  assert.match(sell, /เปิดแผนที่ ขับมาที่ร้าน/);
+  assert.match(sell, /businessMapUrl/);
+  assert.match(sell, /target="_blank" rel="noopener noreferrer"/);
+  assert.match(sell, /data-analytics="line_click" data-analytics-placement=\{placement\}/);
+  assert.match(sell, /data-analytics="phone_click" data-analytics-placement=\{placement\}/);
+  assert.match(sell, /placement="hero"/);
+  assert.match(sell, /className="mobile-sticky-actions"/);
+  assert.match(sell, /clearTitleSaleDocuments\.map/);
+  assert.match(sell, /financedSaleDocuments\.map/);
+  assert.match(sell, /saleDayAccessories\.map/);
 });
 
 test("robots keeps public discovery open while excluding admin and API routes", () => {
