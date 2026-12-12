@@ -7,8 +7,10 @@ import {
   CarFront,
   CheckCircle2,
   ClipboardCheck,
+  Clock3,
   FileText,
   Gauge,
+  MapPin,
   MessageCircle,
   Phone,
   ShieldCheck
@@ -18,9 +20,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { BusinessNap } from "@/components/business-nap";
 import { ContactText } from "@/components/contact-text";
-import { businessPhoneDisplay, businessPhoneTel } from "@/lib/business-info";
+import { businessLandmark, businessMapUrl, businessPhoneDisplay, businessPhoneTel } from "@/lib/business-info";
 import { getPublicLineUrl, publicLineOaId } from "@/lib/contact-info";
-import { onSiteViewingProvinces, sellCarFaqPageSchema, sellCarFaqs, sellPageDescription, sellPageHeading, sellPageTitle } from "@/lib/discovery-content";
+import {
+  clearTitleSaleDocuments,
+  financedSaleDocuments,
+  payoutWhenDocumentsComplete,
+  payoutWithinThirtyMinutes,
+  saleDayAccessories,
+  sellAppointmentNote,
+  sellCarFaqPageSchema,
+  sellCarFaqs,
+  sellOnSiteAreas,
+  sellPageDescription,
+  sellPageHeading,
+  sellPageTitle
+} from "@/lib/discovery-content";
 
 export const metadata: Metadata = {
   title: { absolute: sellPageTitle },
@@ -40,11 +55,14 @@ export const metadata: Metadata = {
   }
 };
 
-function SellActions({ lineUrl, placement }: { lineUrl: string; placement: string }) {
+function SellActions({ lineUrl, placement, includeMap = false }: { lineUrl: string; placement: string; includeMap?: boolean }) {
   return (
     <div className="sell-hero-actions">
-      <a className="line-action" href={lineUrl} target="_blank" rel="noopener noreferrer" data-analytics="line_click" data-analytics-placement={placement}><MessageCircle size={19} />ส่งรูปประเมินทาง LINE</a>
-      <a className="phone-action" href={`tel:${businessPhoneTel}`} data-analytics="phone_click" data-analytics-placement={placement}><Phone size={19} />โทรหาร้าน {businessPhoneDisplay}</a>
+      <a className="line-action" href={lineUrl} target="_blank" rel="noopener noreferrer" data-analytics="line_click" data-analytics-placement={placement}><MessageCircle size={19} />ส่งรูปประเมินทาง LINE {publicLineOaId}</a>
+      <a className="phone-action" href={`tel:${businessPhoneTel}`} data-analytics="phone_click" data-analytics-placement={placement}><Phone size={19} />โทร {businessPhoneDisplay}</a>
+      {includeMap ? (
+        <a className="map-action" href={businessMapUrl} target="_blank" rel="noopener noreferrer"><MapPin size={19} />เปิดแผนที่ ขับมาที่ร้าน</a>
+      ) : null}
     </div>
   );
 }
@@ -57,12 +75,12 @@ export default function SellCarPage() {
       {
         "@type": "Service",
         "@id": "https://www.pdcarcenter.com/sell-car#service",
-        name: "บริการรับซื้อรถมือสอง พี.ดี.คาร์เซ็นเตอร์",
-        serviceType: "รับซื้อรถมือสองและประเมินรถเบื้องต้น",
+        name: "รับซื้อรถมือสอง นครปฐม ขับมาขายที่ร้านพี.ดี.คาร์เซ็นเตอร์",
+        serviceType: "รับซื้อรถมือสอง ขับมาขายที่ร้าน และประเมินรถเบื้องต้น",
         provider: { "@id": "https://www.pdcarcenter.com/#business" },
         areaServed: { "@type": "Country", name: "ประเทศไทย" },
         url: "https://www.pdcarcenter.com/sell-car",
-        description: "พี.ดี.คาร์เซ็นเตอร์รับซื้อรถทั่วประเทศ ประเมินเบื้องต้นจากข้อมูลและรูป แล้วนัดตรวจรถเมื่อผู้ขายพร้อมขาย"
+        description: "พี.ดี.คาร์เซ็นเตอร์รับซื้อรถมือสอง นครปฐม ขับมาขายที่ร้านหรือนัดดูรถถึงที่ ประเมินฟรีทาง LINE @pdcar และปิดจบรับเงินไม่เกิน 30 นาทีสำหรับรถที่เอกสารพร้อม"
       },
       {
         "@type": "BreadcrumbList",
@@ -80,16 +98,16 @@ export default function SellCarPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c") }} />
 
       <section className="sell-page-hero">
-        <Image src="/media/site/storefront" alt="พี.ดี.คาร์เซ็นเตอร์ รับซื้อรถมือสอง นครปฐม" fill priority sizes="100vw" />
+        <Image src="/media/site/storefront" alt="พี.ดี.คาร์เซ็นเตอร์ รับซื้อรถมือสอง นครปฐม ขับมาขายที่ร้าน" fill priority sizes="100vw" />
         <div className="sell-page-hero-shade" aria-hidden="true" />
         <div className="sell-page-hero-inner">
           <Link className="sell-back-link" href="/"><ArrowLeft size={18} />กลับหน้าแรก</Link>
           <div className="sell-page-hero-grid">
             <div>
-              <p className="hero-kicker"><span />รับซื้อรถมือสอง · นครปฐม</p>
+              <p className="hero-kicker"><span />รับซื้อรถมือสอง · นครปฐม · ขับมาขายที่ร้าน</p>
               <h1>{sellPageHeading}</h1>
-              <p><ContactText placement="hero" text={`พี.ดี.คาร์เซ็นเตอร์ (PD Car Center) รับซื้อรถมือสองในนครปฐม เริ่มจากส่งยี่ห้อ รุ่น ปี เลขไมล์ และรูปรถทาง LINE ${publicLineOaId} หรือโทร ${businessPhoneDisplay} เพื่อประเมินเบื้องต้น แล้วค่อยนัดตรวจรถจริงเมื่อพร้อมขาย ประเมินเบื้องต้นฟรี ไม่มีค่าใช้จ่าย`} /></p>
-              <SellActions lineUrl={lineUrl} placement="hero" />
+              <p><ContactText placement="hero" text={`พี.ดี.คาร์เซ็นเตอร์ (PD Car Center) รับซื้อรถมือสอง นครปฐม ขับมาขายที่ร้านได้ที่ ต.โพรงมะเดื่อ อ.เมืองนครปฐม ส่งรูปประเมินฟรีทาง LINE ${publicLineOaId} หรือโทร ${businessPhoneDisplay} แนะนำให้นัดเวลาเข้ามาก่อน แล้วขับรถมาตรวจสภาพ ${payoutWithinThirtyMinutes}.`} /></p>
+              <SellActions lineUrl={lineUrl} placement="hero" includeMap />
             </div>
             <aside className="sell-quick-card">
               <span>ข้อมูลที่ควรส่ง</span>
@@ -105,42 +123,102 @@ export default function SellCarPage() {
         </div>
       </section>
 
-      <section className="sell-trust-strip" aria-label="จุดเด่นของการติดต่อขายรถ">
-        <div><BadgeCheck /><p><strong>คุยกับร้านโดยตรง</strong><span>ไม่มีแบบฟอร์มบนหน้านี้</span></p></div>
-        <div><Banknote /><p><strong>ประเมินเบื้องต้นฟรี</strong><span>ไม่มีค่าใช้จ่ายในขั้นส่งรูป</span></p></div>
-        <div><ShieldCheck /><p><strong>มีหน้าร้านจริง</strong><span>ต.โพรงมะเดื่อ อ.เมืองนครปฐม</span></p></div>
+      <section className="sell-trust-strip" aria-label="จุดเด่นของการขับรถมาขายที่ร้าน">
+        <div><CarFront /><p><strong>ขับมาขายที่ร้าน</strong><span>ต.โพรงมะเดื่อ อ.เมืองนครปฐม</span></p></div>
+        <div><BadgeCheck /><p><strong>ประเมินเบื้องต้นฟรี</strong><span>ส่งรูปทาง LINE {publicLineOaId}</span></p></div>
+        <div><Banknote /><p><strong>ปิดจบไม่เกิน 30 นาที</strong><span>สำหรับรถที่เอกสารพร้อม</span></p></div>
       </section>
 
       <section className="sell-process-section">
         <div className="sell-section-heading">
           <p className="eyebrow">HOW IT WORKS</p>
-          <h2>ขั้นตอนขายรถให้ PD Car Center</h2>
-          <p>เริ่มจากข้อมูลที่มีอยู่ แล้วค่อยนัดตรวจรถเมื่อพร้อมขาย</p>
+          <h2>ขั้นตอนขับรถมาขายที่ร้าน</h2>
+          <p>ส่งรูปประเมินก่อน นัดเวลา แล้วขับมาปิดจบที่ร้าน</p>
         </div>
         <div className="sell-process-grid">
           <article>
-            <span>01</span><Camera /><h3>ส่งข้อมูลรถ</h3>
-            <p><ContactText placement="inline" text={`ส่งยี่ห้อ รุ่น รุ่นย่อย ปีจดทะเบียน เลขไมล์ สี จังหวัดที่รถอยู่ รูปด้านหน้า หลัง ซ้าย ขวา และภายใน รูปหน้าปัดเลขไมล์ ตำหนิที่เห็นชัด สถานะเล่มทะเบียน และยอดไฟแนนซ์โดยประมาณ ทาง LINE ${publicLineOaId} หรือโทร ${businessPhoneDisplay}`} /></p>
+            <span>01</span><Camera /><h3>ส่งรูปประเมินฟรี</h3>
+            <p><ContactText placement="inline" text={`ส่งรูปและข้อมูลรถทาง LINE ${publicLineOaId} เพื่อประเมินราคาเบื้องต้นฟรี แจ้งยี่ห้อ รุ่น ปีจดทะเบียน เลขไมล์ จังหวัดที่รถอยู่ และสถานะไฟแนนซ์`} /></p>
           </article>
           <article>
-            <span>02</span><Banknote /><h3>ประเมินเบื้องต้น</h3>
-            <p>ร้านประเมินจากข้อมูลและรูปที่ส่งมา ประเมินเบื้องต้นฟรี ไม่มีค่าใช้จ่าย ราคาจากรูปเป็นเพียงเบื้องต้น ยังไม่ใช่ราคาสุดท้าย</p>
+            <span>02</span><Clock3 /><h3>นัดเวลาเข้ามาก่อน</h3>
+            <p>แนะนำให้นัดเวลาเข้ามาก่อน เปิดทุกวัน 08:00–17:00 น. นัดหมายล่วงหน้าได้ถึง 19:00 น.</p>
           </article>
           <article>
-            <span>03</span><ClipboardCheck /><h3>นัดตรวจรถจริง</h3>
-            <p>ตรวจสภาพรถ เลขตัวถัง และเล่มทะเบียน ร้านรับตรวจรถถึงที่เมื่อผู้ขายพร้อมขาย</p>
+            <span>03</span><CarFront /><h3>ขับรถมาตรวจที่ร้าน</h3>
+            <p>ขับรถมาตรวจสภาพที่ร้าน ต.โพรงมะเดื่อ อ.เมืองนครปฐม ใช้เวลาประเมินไม่นาน</p>
           </article>
           <article>
-            <span>04</span><FileText /><h3>ตกลงและทำเอกสาร</h3>
-            <p>เมื่อตกลงกันแล้ว ทางร้านแจ้งว่าโอนเงินภายใน 30 นาทีเมื่อเอกสารครบ รายการเอกสารตอนซื้อขายจริง [รอร้านยืนยัน: รายการเอกสาร]</p>
+            <span>04</span><ClipboardCheck /><h3>ตกลงราคา รับเงิน</h3>
+            <p>ตกลงราคา รถติดไฟแนนซ์ร้านช่วยปิดให้ และ{payoutWithinThirtyMinutes}</p>
           </article>
         </div>
         <SellActions lineUrl={lineUrl} placement="inline" />
       </section>
 
+      <section className="sell-options-section" aria-labelledby="sell-options-title">
+        <div className="sell-section-heading">
+          <p className="eyebrow">TWO WAYS TO SELL</p>
+          <h2 id="sell-options-title">ขายรถได้สองทาง</h2>
+          <p>เลือกขับมาที่ร้านนครปฐม หรือนัดให้ร้านไปดูรถถึงที่</p>
+        </div>
+        <div className="sell-options-grid">
+          <article className="sell-option-card is-drive-in">
+            <p className="sell-option-kicker">ทางเลือก A</p>
+            <h3>ขับรถมาขายที่ร้าน</h3>
+            <p>พี.ดี.คาร์เซ็นเตอร์ นครปฐม ต.โพรงมะเดื่อ อ.เมืองนครปฐม เปิดทุกวัน 08:00–17:00 น. นัดหมายล่วงหน้าได้ถึง 19:00 น. {businessLandmark}</p>
+            <a className="map-action" href={businessMapUrl} target="_blank" rel="noopener noreferrer"><MapPin size={18} />เปิดแผนที่ ขับมาที่ร้าน</a>
+          </article>
+          <article className="sell-option-card">
+            <p className="sell-option-kicker">ทางเลือก B</p>
+            <h3>นัดดูรถถึงที่</h3>
+            <p>นัดดูรถถึงที่ด่วนในรัศมีประมาณ 200 กม. จากนครปฐม ({sellOnSiteAreas}) และรับซื้อทั่วประเทศ</p>
+            <p><ContactText placement="inline" text={`แจ้งที่อยู่รถทาง LINE ${publicLineOaId} หรือโทร ${businessPhoneDisplay}`} /></p>
+          </article>
+        </div>
+      </section>
+
+      <section className="sell-docs-section" id="documents" aria-labelledby="sell-docs-title">
+        <div className="sell-section-heading">
+          <p className="eyebrow">WHAT TO BRING</p>
+          <h2 id="sell-docs-title">เอกสารและอุปกรณ์<span className="keep-phrase">วันขายรถ</span></h2>
+          <p>{sellAppointmentNote}</p>
+        </div>
+        <div className="sell-docs-grid">
+          <article className="sell-docs-card">
+            <p className="eyebrow">รถปลอดภาระ</p>
+            <h3>เอกสารวันขายรถ</h3>
+            <ul>
+              {clearTitleSaleDocuments.map((item) => <li key={item}><CheckCircle2 aria-hidden="true" />{item}</li>)}
+            </ul>
+          </article>
+          <article className="sell-docs-card">
+            <p className="eyebrow">รถติดไฟแนนซ์</p>
+            <h3>เอกสารวันขายรถ</h3>
+            <ul>
+              {financedSaleDocuments.map((item) => <li key={item}><CheckCircle2 aria-hidden="true" />{item}</li>)}
+            </ul>
+          </article>
+          <article className="sell-docs-card is-shared">
+            <p className="eyebrow">ทั้งสองกรณี</p>
+            <h3>อุปกรณ์รถที่ควรเตรียมมาทั้งสองกรณี</h3>
+            <ul>
+              {saleDayAccessories.map((item) => <li key={item}><CheckCircle2 aria-hidden="true" />{item}</li>)}
+            </ul>
+          </article>
+        </div>
+        <aside className="sell-docs-privacy">
+          <ShieldCheck size={28} aria-hidden="true" />
+          <div>
+            <h3>ขั้นประเมินยังไม่ต้องส่งเอกสารส่วนตัว</h3>
+            <p>การประเมินเบื้องต้นไม่ต้องส่งภาพบัตรประชาชน สำเนาทะเบียนบ้าน รหัสผ่าน หรือ OTP เอกสารวันขายรถให้นำมาที่ร้านในวันที่นัด</p>
+          </div>
+        </aside>
+      </section>
+
       <section className="sell-copy-section">
         <h2>ราคารับซื้อรถมือสองขึ้นอยู่กับอะไร</h2>
-        <p>ราคาประเมินเบื้องต้นขึ้นกับปีรถ เลขไมล์ สภาพตัวถังและภายใน เครื่องยนต์ เกียร์ ประวัติการชนหรือน้ำท่วม สภาพเอกสาร และจำนวนเจ้าของ ราคาจากรูปยังไม่ใช่ราคาสุดท้าย ต้องดูสภาพรถและเอกสารหลังตรวจรถจริง</p>
+        <p>ราคาประเมินเบื้องต้นขึ้นกับปีรถ เลขไมล์ สภาพตัวถังและภายใน เครื่องยนต์ เกียร์ ประวัติการชนหรือน้ำท่วม สภาพเอกสาร และจำนวนเจ้าของ ราคาจากรูปยังไม่ใช่ราคาสุดท้าย ต้องดูสภาพรถและเอกสารหลังขับรถมาตรวจที่ร้าน</p>
       </section>
 
       <section className="sell-copy-section">
@@ -148,62 +226,38 @@ export default function SellCarPage() {
         <p>รับซื้อรถเก่าปีเก่าที่สภาพดี และรับเทิร์น ไม่รับรถอุบัติเหตุหนัก และไม่รับรถน้ำท่วม</p>
       </section>
 
-      <section className="sell-prepare-section">
-        <div className="sell-prepare-card">
-          <p className="eyebrow light">DOCUMENTS</p>
-          <h2>เอกสารที่ต้องเตรียมเมื่อขายรถ</h2>
-          <div className="sell-checklist">
-            <span><CheckCircle2 />ยี่ห้อ รุ่น รุ่นย่อย ปีจดทะเบียน</span>
-            <span><CheckCircle2 />เลขไมล์ สี และจังหวัดที่รถอยู่</span>
-            <span><CheckCircle2 />รูปด้านหน้า หลัง ซ้าย ขวา และภายใน</span>
-            <span><CheckCircle2 />รูปหน้าปัดเลขไมล์และตำหนิที่เห็นชัด</span>
-            <span><CheckCircle2 />สถานะเล่มทะเบียนและยอดไฟแนนซ์โดยประมาณ</span>
-          </div>
-          <p>รายการด้านบนใช้สำหรับประเมินเบื้องต้น เอกสารตอนซื้อขายจริง [รอร้านยืนยัน: รายการเอกสาร]</p>
-        </div>
-        <div className="sell-privacy-card">
-          <ShieldCheck size={34} />
-          <h3>เริ่มต้นโดยไม่ส่งข้อมูลส่วนตัวสำคัญ</h3>
-          <p>ขั้นตอนประเมินเบื้องต้นไม่จำเป็นต้องส่งภาพบัตรประชาชน สำเนาทะเบียนบ้าน รหัสผ่าน หรือรหัส OTP หากต้องใช้เอกสารภายหลัง ควรยืนยันกับผู้ดูแลร้านก่อนทุกครั้ง</p>
-        </div>
-      </section>
-
       <section className="sell-copy-section">
         <h2>ขายรถที่ยังผ่อนไม่หมด ติดไฟแนนซ์ ทำอย่างไร</h2>
-        <p>PD Car Center รับซื้อรถที่ยังผ่อนอยู่และปิดไฟแนนซ์ได้ แจ้งยอดคงเหลือโดยประมาณและชื่อไฟแนนซ์ให้ร้านทราบก่อน ร้านไม่ได้บอกรายละเอียดขั้นตอนปิดยอดบนหน้านี้</p>
-      </section>
-
-      <section className="sell-copy-section">
-        <h2>ตรวจสภาพและประเมินรถ ที่ร้าน หรือถึงที่</h2>
-        <p>ผู้ขายส่งข้อมูลและรูปเพื่อประเมินเบื้องต้นก่อน แล้วเมื่อพร้อมขายจึงนัดตรวจรถถึงที่ ร้านรับตรวจรถถึงที่เมื่อผู้ขายพร้อมขาย คำว่าฟรีที่ยืนยันแล้วคือการประเมินเบื้องต้น</p>
+        <p><ContactText placement="inline" text={`รถติดไฟแนนซ์ร้านช่วยปิดให้ วันขายรถให้เตรียม${financedSaleDocuments[0]}, ${financedSaleDocuments[1]} และ${financedSaleDocuments[2]} แจ้งยอดคงเหลือโดยประมาณและชื่อไฟแนนซ์ทาง LINE ${publicLineOaId} หรือโทร ${businessPhoneDisplay} ก่อนนัดเข้ามา`} /></p>
       </section>
 
       <section className="sell-copy-section">
         <h2>การรับเงินและเวลาจ่ายเงิน</h2>
-        <p>ทางร้านแจ้งว่าโอนเงินภายใน 30 นาทีเมื่อเอกสารครบ นับเมื่อเอกสารครบ</p>
+        <p>{payoutWhenDocumentsComplete} และ{payoutWithinThirtyMinutes}</p>
       </section>
 
       <section className="sell-copy-section" id="service-area">
         <h2>พื้นที่รับซื้อรถ</h2>
-        <p><ContactText placement="inline" text={`พี.ดี.คาร์เซ็นเตอร์ (PD Car Center) รับซื้อรถทั่วประเทศ และมีบริการดูรถด่วนถึงที่ในจังหวัดใกล้เคียง รัศมีประมาณ 200 กม. จากนครปฐม เช่น ${onSiteViewingProvinces} ส่งข้อมูลรถทาง LINE ${publicLineOaId} หรือโทร ${businessPhoneDisplay} เพื่อประเมินเบื้องต้น`} /></p>
-        <p>รับซื้อรถคือทั่วประเทศ ดูรถด่วนถึงที่คือจังหวัดใกล้เคียงในรัศมีประมาณ 200 กม. จากนครปฐม รายชื่อจังหวัดเป็นตัวอย่าง ไม่ใช่รายการครบ ร้านอยู่ที่ {`ต.โพรงมะเดื่อ เข้าซอยวัดโพรงมะเดื่อ หลังห้างแม็คโครนครปฐม 1 กิโลเมตร`}</p>
+        <p><ContactText placement="inline" text={`ขับมาขายที่ร้าน พี.ดี.คาร์เซ็นเตอร์ นครปฐม ได้ทุกวัน หรือนัดดูรถถึงที่ด่วนในรัศมีประมาณ 200 กม. จากนครปฐม เช่น ${sellOnSiteAreas} และรับซื้อทั่วประเทศ ส่งรูปประเมินฟรีทาง LINE ${publicLineOaId} หรือโทร ${businessPhoneDisplay}`} /></p>
+        <p>ร้านอยู่ที่ ต.โพรงมะเดื่อ อ.เมืองนครปฐม {businessLandmark} รับซื้อรถคือทั่วประเทศ ส่วนดูรถด่วนถึงที่คือพื้นที่ในรัศมีประมาณ 200 กม. จากนครปฐม</p>
       </section>
 
       <section className="sell-copy-section">
         <h2>ทำไมควรขายรถให้ PD Car Center</h2>
         <ul className="sell-reason-list">
+          <li>ขับรถมาขายที่ร้าน พี.ดี.คาร์เซ็นเตอร์ นครปฐม</li>
           <li>มีหน้าร้านจริงที่ ต.โพรงมะเดื่อ อ.เมืองนครปฐม</li>
-          <li>คุยกับผู้ดูแลโดยตรง ไม่ต้องส่งข้อมูลส่วนตัวสำคัญในขั้นแรก</li>
-          <li>ประเมินเบื้องต้นฟรี</li>
-          <li>รับตรวจรถถึงที่เมื่อพร้อมขาย</li>
+          <li><ContactText placement="inline" text={`ประเมินเบื้องต้นฟรีทาง LINE ${publicLineOaId}`} /></li>
+          <li>{payoutWithinThirtyMinutes}</li>
+          <li>นัดดูรถถึงที่ด่วนในรัศมีประมาณ 200 กม. จากนครปฐม</li>
           <li>รับซื้อรถทั่วประเทศ</li>
-          <li>ดูรถด่วนถึงที่ในจังหวัดใกล้เคียง รัศมีประมาณ 200 กม. จากนครปฐม</li>
-          <li>รับรถติดไฟแนนซ์และปิดไฟแนนซ์ได้</li>
-          <li>รับเทิร์น</li>
+          <li>รถติดไฟแนนซ์ร้านช่วยปิดให้</li>
+          <li>รับซื้อรถเก่าปีเก่าที่สภาพดี และรับเทิร์น</li>
+          <li>คุยกับผู้ดูแลโดยตรง ไม่ต้องส่งข้อมูลส่วนตัวสำคัญในขั้นประเมิน</li>
         </ul>
       </section>
 
-      <BusinessNap heading="ที่ตั้งร้านสำหรับนัดตรวจรถ" />
+      <BusinessNap heading="ที่ตั้งร้านสำหรับขับรถมาขาย" />
 
       <section className="sell-faq-section">
         <div className="sell-section-heading">
@@ -227,11 +281,11 @@ export default function SellCarPage() {
 
       <section className="sell-final-cta">
         <div>
-          <p>มีข้อมูลรถพร้อมแล้ว?</p>
+          <p>พร้อมขับรถมาขาย?</p>
           <h2><ContactText placement="footer" text={`ส่งรูปประเมินทาง LINE ${publicLineOaId} หรือโทร ${businessPhoneDisplay}`} /></h2>
-          <span>เปิด 08:00–17:00 น. และนัดดูรถเพิ่มเติมได้ถึง 19:00 น.</span>
+          <span>เปิดทุกวัน 08:00–17:00 น. นัดหมายล่วงหน้าได้ถึง 19:00 น.</span>
         </div>
-        <SellActions lineUrl={lineUrl} placement="footer" />
+        <SellActions lineUrl={lineUrl} placement="footer" includeMap />
       </section>
 
       <div className="mobile-sticky-actions" aria-label="ติดต่อขายรถ">
