@@ -1,3 +1,4 @@
+import { stripRetiredOfficePhone } from "@/lib/listing-text";
 import type { PublicVehicleListing } from "@/lib/types";
 
 const number = new Intl.NumberFormat("th-TH");
@@ -124,7 +125,9 @@ const repeatedBenefitLine = /ฟรีโปรแกรม\s*car\s*spa|ฟร�
 
 export function visibleListingDescription(description?: string) {
   if (!description) return undefined;
-  const lines = description.split(/\n/).flatMap((line) => {
+  const sanitized = stripRetiredOfficePhone(description);
+  if (!sanitized) return undefined;
+  const lines = sanitized.split(/\n/).flatMap((line) => {
     const cleaned = line.replace(/#[^\s#]+/g, "").replace(/\p{Extended_Pictographic}/gu, "").trim();
     if (!cleaned || repeatedBenefitLine.test(cleaned)) return [];
     return [cleaned];
@@ -154,6 +157,10 @@ function isCashOnlyListing(vehicle: Pick<PublicVehicleListing, "description">) {
   return (vehicle.description || "").split(/\r?\n/).some((line) =>
     /^[\s💰💵✅•*\-\uFE0F]*(?:ขาย)?เงินสดเท่านั้น(?:\s|$)/u.test(line.trim())
   );
+}
+
+export function inStockSuggestions(vehicles: PublicVehicleListing[], limit = 3) {
+  return [...vehicles.filter((vehicle) => vehicle.status === "available"), ...vehicles.filter((vehicle) => vehicle.status === "reserved")].slice(0, limit);
 }
 
 export function relatedVehicles(vehicle: PublicVehicleListing, vehicles: PublicVehicleListing[], limit = 3) {

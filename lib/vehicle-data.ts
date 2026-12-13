@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { cache } from "react";
+import { stripRetiredOfficePhone } from "@/lib/listing-text";
 import type { PublicVehicleListing, PublicVehicleLookupResult, PublicVehiclePhoto, VehicleDataResult } from "@/lib/types";
 
 type PublicVehicleRow = Record<string, unknown>;
@@ -105,7 +106,7 @@ function mapVehicle(row: PublicVehicleRow): PublicVehicleListing {
     installment: optionalNumber(row.listing_installment),
     monthlyPayment: optionalNumber(row.listing_monthly_payment),
     title,
-    description: text(row.public_description) || undefined,
+    description: stripRetiredOfficePhone(text(row.public_description)) || undefined,
     featured: Boolean(row.website_featured),
     coverImageUrl: vehiclePhotos[0]?.url,
     ...video,

@@ -12,6 +12,7 @@ import { financeEligibilityText, financeInstallmentNote, businessPhoneDisplay, b
 import { getVehicleAppointmentUrl } from "@/lib/contact-info";
 import { isExplicitCashOnly } from "@/lib/vehicle-catalog";
 import { getPublicVehicle, VehicleDataUnavailableError } from "@/lib/vehicle-data";
+import { missingVehicleMetadata } from "@/lib/vehicle-identifier";
 import { relatedVehicles, vehicleIntro, vehicleMetaDescription, vehiclePublicHeading, vehicleSchemaModel, vehicleSeoTitle, visibleListingDescription } from "@/lib/vehicle-presentation";
 
 export const dynamic = "force-dynamic";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ identifie
   if (lookup.status === "unavailable") {
     return { title: "ข้อมูลรถไม่พร้อมใช้งานชั่วคราว", robots: { index: false, follow: false } };
   }
-  if (lookup.status === "not_found") return { title: "ไม่พบรถ" };
+  if (lookup.status === "not_found") return missingVehicleMetadata(decodeURIComponent(identifier));
 
   const { vehicle } = lookup;
   const heading = vehiclePublicHeading(vehicle);

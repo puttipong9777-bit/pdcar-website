@@ -57,6 +57,26 @@ test("public inventory preserves published available/reserved while excluding so
   assert.equal(result.vehicles[0].coverImageUrl, "https://media.example/vehicles/FILE-cover");
 });
 
+test("mapped descriptions drop a retired office line and keep the shop mobile number", async () => {
+  process.env.NEXT_PUBLIC_SUPABASE_URL = "https://example.supabase.co";
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = "public-test-key";
+  response = {
+    error: null,
+    data: [{
+      car_id: "PD0016", status: "available", brand: "HONDA", model: "CIVIC", year: 2010,
+      public_description: "Honda Civic FD 2010\n☎️เบอร์ office : 034 252 092\nโทร 084-007-9122\nขายเงินสดเท่านั้น",
+      photos: [], updated_at: "2026-01-01"
+    }]
+  };
+  const result = await vehicleData.getPublicVehicles();
+  const description = result.vehicles[0].description;
+  assert.match(description, /Honda Civic FD 2010/);
+  assert.match(description, /084-007-9122/);
+  assert.match(description, /ขายเงินสดเท่านั้น/);
+  assert.equal(/034/.test(description), false);
+  assert.equal(description.includes("office"), false);
+});
+
 test("lookup distinguishes a real miss from an unavailable upstream", async () => {
   response = { data: [], error: null };
   assert.equal((await vehicleData.getPublicVehicle("PD-NOT-FOUND")).status, "not_found");

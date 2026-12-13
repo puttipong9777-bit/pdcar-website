@@ -48,12 +48,23 @@ test("known showroom cars follow the Thai title and heading template", () => {
   assert.equal(presentation.vehicleSchemaModel(dmax), "D-MAX 1.9S spacecab");
 });
 
-test("listing text drops repeated benefits and hashtags but keeps the source wording, including a retired phone line", () => {
-  const visible = presentation.visibleListingDescription("#TOYOTA #รถมือสอง\nฟรีโปรแกรม Car Spa ทำความสะอาดและฆ่าเชื้อโรค\n☎️เบอร์ office : 034 252 092\nสีขาว สภาพดี");
-  assert.match(visible, /034 252 092/);
-  assert.match(visible, /สีขาว/);
+test("listing text drops repeated benefits, hashtags, and a retired office phone line", () => {
+  const visible = presentation.visibleListingDescription("#TOYOTA #รถมือสอง\nฟรีโปรแกรม Car Spa ทำความสะอาดและฆ่าเชื้อโรค\n☎️เบอร์ office : 034 252 092\nสีขาว สภาพดี\nโทร 084-007-9122");
+  assert.equal(/034/.test(visible), false);
+  assert.match(visible, /สีขาว สภาพดี/);
+  assert.match(visible, /084-007-9122/);
   assert.equal(/Car Spa/.test(visible), false);
   assert.equal(visible.includes("#"), false);
+});
+
+test("in-stock suggestions prefer available cars and keep the published order", () => {
+  const inventory = [
+    vehicle({ carId: "R", status: "reserved" }),
+    vehicle({ carId: "A", status: "available" }),
+    vehicle({ carId: "B", status: "available" })
+  ];
+  assert.deepEqual(presentation.inStockSuggestions(inventory).map((item) => item.carId), ["A", "B", "R"]);
+  assert.deepEqual(presentation.inStockSuggestions(inventory, 2).map((item) => item.carId), ["A", "B"]);
 });
 
 test("related vehicles prefer same-brand available stock without mutating input", () => {
