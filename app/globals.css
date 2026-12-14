@@ -621,7 +621,7 @@ img, video { max-width: 100%; }
   padding: clamp(48px, 7vw, 88px) max(22px, calc((100vw - 1210px) / 2));
 }
 @media (max-width: 600px) {
-  .catalog-page { padding-bottom: 112px; }
+  .catalog-page, .sold-vehicle { padding-bottom: 112px; }
 }
 .buyer-service-section p, .info-page p, .sell-copy-section p { max-width: 78ch; color: var(--muted); line-height: 1.75; }
 .buyer-service-section h2, .benefits-block h2, .benefits-block h3, .faq-section h2, .catalog-page h1, .info-page h1, .info-page h2, .sell-copy-section h2, .nap-copy h2 {
@@ -650,6 +650,9 @@ img, video { max-width: 100%; }
 a.contact-mention { color: var(--blue); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 .discovery-description a.contact-mention, .sell-page-hero a.contact-mention, .sell-final-cta a.contact-mention { color: #d6e6ff; }
 .not-found-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.sold-vehicle-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 8px; }
+.sold-vehicle-actions a.primary-action, .sold-vehicle-actions a.line-action { color: #fff; }
+.sold-vehicle .related-vehicles { margin-top: 28px; }
 .vehicle-breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; color: var(--muted); font-size: 13px; }
 .vehicle-breadcrumb a { color: var(--blue); font-weight: 800; }
 .vehicle-english-title, .vehicle-intro, .vehicle-visit-line, .cash-only-note, .trade-in-link { margin: 8px 0 0; color: var(--muted); line-height: 1.6; }
