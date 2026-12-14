@@ -241,6 +241,9 @@ img, video { max-width: 100%; }
 .article-card details[open] summary svg { transform: rotate(90deg); }
 .article-card ul { margin: 16px 0 0; padding-left: 20px; color: var(--muted); line-height: 1.65; }
 .article-card li + li { margin-top: 8px; }
+.article-full-links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 22px; padding-inline: 0; }
+.article-full-links a, .article-card-more { color: var(--blue); font-weight: 800; }
+.article-card-more { display: inline-flex; margin-top: 16px; }
 
 /* Trust, CTA and footer */
 .confidence-section { display: grid; grid-template-columns: .82fr 1.18fr; gap: clamp(45px, 8vw, 120px); align-items: center; padding: clamp(72px, 8vw, 110px) max(24px, calc((100vw - 1210px) / 2)); background: #f3f7fc; }
@@ -557,6 +560,7 @@ img, video { max-width: 100%; }
   .knowledge-heading > p { align-self: auto; }
   .article-grid { gap: 12px; padding-inline: 17px; }
   .article-card { padding: 25px 22px; }
+  .article-full-links { padding-inline: 17px; }
   .confidence-section { padding: 56px 18px; }
   .confidence-list { grid-template-columns: 1fr; }
   .confidence-list > div { padding: 19px; }

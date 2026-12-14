@@ -9,8 +9,20 @@ const sell = readFileSync(new URL("../app/sell-car/page.tsx", import.meta.url), 
 
 test("home answers cover local buying and selling journeys with internal links", () => {
   assert.equal(content.homeBuyingAnswers.length, 3);
-  assert.deepEqual(content.homeBuyingAnswers.map((item) => item.href), ["/#inventory", "/#articles", "/#sell-car"]);
+  assert.deepEqual(content.homeBuyingAnswers.map((item) => item.href), ["/#inventory", "/articles/used-car-7-point-inspection", "/#sell-car"]);
   assert.equal((home.match(/href="\/sell-car"/g) || []).length, 1);
+  assert.match(home, /<Link href="\/sell-car">รับซื้อรถมือสอง นครปฐม<\/Link>/);
+  assert.match(content.homeHeroLead, /เต็นท์รถมือสอง นครปฐม/);
+  assert.match(content.homeHeroLead, /โพรงมะเดื่อ/);
+  assert.match(content.homeHeroLead, /08:00–17:00/);
+  assert.match(content.homeHeroLead, /19:00/);
+  assert.match(content.homeHeroLead, /LINE @pdcar/);
+  assert.match(content.homeHeroLead, /084-007-9122/);
+  assert.equal(content.homeHeroLead.includes("รับซื้อ"), false);
+  assert.match(home, /publishedArticles\.map/);
+  assert.match(home, /href=\{`\/articles\/\$\{article\.slug\}`\}/);
+  const articles = loadTs("lib/published-articles.ts");
+  assert.deepEqual(articles.publishedArticleSlugs, ["sell-car-under-finance", "used-car-7-point-inspection"]);
   assert.equal(content.homePageTitle.includes("รับซื้อ"), false);
   assert.equal(content.homePageDescription.includes("รับซื้อ"), false);
   assert(content.homeBuyingAnswers.every((item) => /รถ/.test(item.question) && item.answer.length > 60));
