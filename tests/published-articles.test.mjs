@@ -10,12 +10,12 @@ const markdown = loadTs("lib/article-markdown.ts");
 const view = loadTs("components/published-article.tsx", { "next/link": link });
 const allowed = new Set(["/", "/cars", "/sell-car", "/about", "/articles", "/articles/sell-car-under-finance", "/articles/used-car-7-point-inspection"]);
 
-function renderGuide(slug, host = "www.pdcarcenter.com") {
+function renderGuide(slug, host = "www.pdcarcenter.com", siteEnv = "production") {
   const page = loadTs("app/articles/[slug]/page.tsx", {
     "next/link": link,
     "next/headers": { headers: async () => ({ get: (name) => name === "host" ? host : null }) },
     "@/lib/article-approval/public": { getArticle: async () => null }
-  });
+  }, { process: { env: { ...process.env, SITE_ENV: siteEnv } } });
   const props = { params: Promise.resolve({ slug }) };
   return { page, props };
 }
@@ -62,7 +62,7 @@ test("published article pages expose title, canonical, indexable robots, Article
   assert.equal(metadata.openGraph.type, "article");
   assert.equal(metadata.openGraph.url, "/articles/sell-car-under-finance");
   assert.equal(metadata.openGraph.publishedTime, "2026-12-14T00:00:00+07:00");
-  const preview = await renderGuide(sell.slug, "seo-preview.example.workers.dev").page.generateMetadata(props);
+  const preview = await renderGuide(sell.slug, "seo-preview.example.workers.dev", "preview").page.generateMetadata(props);
   assert.equal(preview.robots.index, false);
   assert.equal(preview.robots.follow, false);
 
