@@ -44,6 +44,10 @@ test("article sitemap is isolated from vehicles and robots advertises both", asy
   const map = loadTs("app/articles/sitemap.ts", { "@/lib/article-approval/public": publicMock() });
   const urls = await map.default();
   assert.equal(urls[0].url, `https://www.pdcarcenter.com/articles/${article.slug}`);
+  assert.deepEqual(urls.slice(1).map((entry) => entry.url), [
+    "https://www.pdcarcenter.com/articles/sell-car-under-finance",
+    "https://www.pdcarcenter.com/articles/used-car-7-point-inspection"
+  ]);
   const robots = loadTs("app/robots.ts").default();
   assert.deepEqual(robots.sitemap, ["https://www.pdcarcenter.com/sitemap.xml", "https://www.pdcarcenter.com/articles/sitemap.xml"]);
 });

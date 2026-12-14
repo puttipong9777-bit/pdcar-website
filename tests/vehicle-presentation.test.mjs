@@ -37,13 +37,26 @@ test("known showroom cars follow the Thai title and heading template", () => {
     title: "ISUZU D-MAX 1.9S spacecab 2021", salePrice: 389000, mileage: 65911,
     fuelType: "ดีเซล", transmission: "ธรรมดา"
   });
-  assert.equal(presentation.vehicleSeoTitle(civic), "ฮอนด้า ซีวิค FD 1.8E 2010 มือสอง 179,000 บาท นครปฐม");
+  assert.equal(presentation.vehicleSeoTitle(civic), "ฮอนด้า ซีวิค FD 1.8E 2010 179,000 บาท รถมือสอง นครปฐม");
   assert.equal(presentation.vehiclePublicHeading(civic), "ฮอนด้า ซีวิค FD 2010 มือสอง");
   assert.match(presentation.vehicleMetaDescription(civic), /ขายเงินสดเท่านั้น/);
-  assert.equal(presentation.vehicleSeoTitle(revo), "โตโยต้า ไฮลักซ์ รีโว่ 2.4E 4 ประตู 2018 มือสอง 488,000 บาท นครปฐม");
+  assert.match(presentation.vehicleMetaDescription(civic), /รถมือสอง นครปฐม/);
+  assert.equal(/ผ่อน|งวด|ดาวน์/.test(presentation.vehicleMetaDescription(civic)), false);
+  assert.equal(presentation.vehicleSeoTitle(revo), "โตโยต้า ไฮลักซ์ รีโว่ 2.4E 4 ประตู 2018 488,000 บาท รถมือสอง นครปฐม");
   assert.equal(presentation.vehiclePublicHeading(revo), "โตโยต้า ไฮลักซ์ รีโว่ 2.4E 4 ประตู 2018 มือสอง");
   assert.match(presentation.vehicleMetaDescription(revo), /พรีรันเนอร์/);
-  assert.equal(presentation.vehicleSeoTitle(dmax), "อีซูซุ ดีแมคซ์ 1.9S สเปซแค็บ 2021 มือสอง 389,000 บาท นครปฐม");
+  assert.match(presentation.vehicleMetaDescription(revo), /รถมือสอง นครปฐม/);
+  const civicIntro = presentation.vehicleIntro(civic, 18);
+  assert.match(civicIntro, /รถมือสอง นครปฐม/);
+  assert.match(civicIntro, /215,903/);
+  assert.match(civicIntro, /ขายเงินสดเท่านั้น/);
+  assert.equal(/ผ่อน|งวด|ดาวน์/.test(civicIntro), false);
+  const bare = vehicle({ year: 2019, salePrice: undefined, mileage: undefined, fuelType: undefined, transmission: undefined, color: undefined, description: undefined });
+  const bareIntro = presentation.vehicleIntro(bare, 0);
+  assert.match(bareIntro, /ปี 2019/);
+  assert.match(bareIntro, /รถมือสอง นครปฐม/);
+  assert.equal(/กม\.|เกียร์|เครื่อง|สี|ราคา|ผ่อน/.test(bareIntro), false);
+  assert.equal(presentation.vehicleSeoTitle(dmax), "อีซูซุ ดีแมคซ์ 1.9S สเปซแค็บ 2021 389,000 บาท รถมือสอง นครปฐม");
   assert.equal(presentation.vehiclePublicHeading(dmax), "อีซูซุ ดีแมคซ์ 1.9S สเปซแค็บ 2021 มือสอง");
   assert.equal(presentation.vehicleSchemaModel(dmax), "D-MAX 1.9S spacecab");
 });
