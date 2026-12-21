@@ -13,6 +13,16 @@ const vehicles = Object.freeze([
 const ids = (filters = {}) => filterCatalog(vehicles, { ...defaultCatalogFilters, ...filters }).map((vehicle) => vehicle.carId).join(",");
 
 test("default preserves all cars and the source order", () => assert.equal(ids(), "A,B,C,D"));
+test("arrivals follow sale listings, including when sorted or reserved", () => {
+  const incoming = makeVehicle({ carId: "IN", status: "incoming", arrivalStatus: "new_arrival", year: 2026 });
+  const reservedArrival = makeVehicle({ carId: "RI", status: "reserved", arrivalStatus: "reserved", year: 2025 });
+  const mixed = [incoming, vehicles[0], reservedArrival, vehicles[1]];
+  const order = (filters = {}) => filterCatalog(mixed, { ...defaultCatalogFilters, ...filters }).map((vehicle) => vehicle.carId).join(",");
+  assert.equal(order(), "A,B,IN,RI");
+  assert.equal(order({ sort: "year-desc" }), "A,B,IN,RI");
+  assert.equal(order({ sort: "price-asc" }), "B,A,IN,RI");
+  assert.equal(order({ status: "incoming" }), "IN,RI");
+});
 test("search trims whitespace and ignores English case", () => assert.equal(ids({ query: "  fOrTuNeR  " }), "D"));
 test("search includes Car ID and year", () => { assert.equal(ids({ query: "2023" }), "A"); assert.equal(ids({ query: "C" }), "B,C"); });
 test("brand, status and year filters compose", () => assert.equal(ids({ brand: "Honda", status: "reserved", year: "2021" }), "B"));

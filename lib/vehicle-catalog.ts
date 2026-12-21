@@ -68,6 +68,8 @@ export function filterCatalog(vehicles: PublicVehicleListing[], filters: Catalog
       && (!needle || haystack.includes(needle));
   });
   return filtered.sort((a, b) => {
+    const arrivalOrder = Number(Boolean(a.arrivalStatus)) - Number(Boolean(b.arrivalStatus));
+    if (arrivalOrder !== 0) return arrivalOrder;
     if (filters.sort === "year-desc") return b.year - a.year;
     if (filters.sort === "price-asc" || filters.sort === "price-desc") {
       if (a.salePrice === undefined) return b.salePrice === undefined ? 0 : 1;

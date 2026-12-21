@@ -177,7 +177,6 @@ async function fetchPublicVehicles(): Promise<VehicleDataResult> {
     if (row.status !== "available" && row.status !== "reserved") return [];
     return [mapVehicle(row)];
   });
-  vehicles.sort((a,b) => Number(Boolean(b.arrivalStatus)) - Number(Boolean(a.arrivalStatus)));
   return { vehicles, source: "supabase" };
 }
 
