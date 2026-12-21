@@ -34,6 +34,7 @@ import {
   homePageDescription,
   homePageTitle
 } from "@/lib/discovery-content";
+import { publishedArticles } from "@/lib/published-articles";
 import { getPublicVehicles } from "@/lib/vehicle-data";
 import "./showroom.css";
 
@@ -162,7 +163,7 @@ export default async function HomePage() {
             <p className="eyebrow">PDCAR KNOWLEDGE</p>
             <h2>บทความน่ารู้ก่อนซื้อรถ</h2>
           </div>
-          <p>คู่มือสั้นบนหน้านี้ อ่านได้ทันทีโดยไม่พาไปหน้าบทความที่ยังไม่มีเนื้อหา</p>
+          <p>คู่มือสั้นบนหน้านี้ และบทความฉบับเต็มที่ตรวจทานแล้ว</p>
         </div>
 
         <div className="article-grid">
@@ -210,6 +211,9 @@ export default async function HomePage() {
               </ul>
             </details>
           </article>
+        </div>
+        <div className="article-full-links">
+          {publishedArticles.map((article) => <Link key={article.slug} href={`/articles/${article.slug}`}>{article.heading}</Link>)}
         </div>
       </section>
 

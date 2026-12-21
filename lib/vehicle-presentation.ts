@@ -88,13 +88,19 @@ export function vehicleSeoTitle(vehicle: PublicVehicleListing) {
     : vehicle.salePrice !== undefined
       ? `${number.format(vehicle.salePrice)} บาท`
       : "";
-  const base = [displayName(vehicle, titleSpecs(vehicle), true), "มือสอง", price, "นครปฐม"].filter(Boolean).join(" ");
+  const name = displayName(vehicle, titleSpecs(vehicle), true);
+  const withLocalPhrase = [name, price, "รถมือสอง นครปฐม"].filter(Boolean).join(" ");
+  const withSeparateLocalWords = [name, "มือสอง", price, "นครปฐม"].filter(Boolean).join(" ");
+  // Prefer the local phrase while the title stays near the length Google shows.
+  // The current Revo title is already 65 characters, so 70 still keeps the model,
+  // year and price. Longer names fall back, and the meta description keeps the phrase.
+  const base = Array.from(withLocalPhrase).length <= 70 ? withLocalPhrase : withSeparateLocalWords;
   return Array.from(base).length + shopSuffix.length <= 60 ? `${base}${shopSuffix}` : base;
 }
 
 export function vehicleMetaDescription(vehicle: PublicVehicleListing) {
   const prerunner = /prerunner|pre-runner/i.test(specSource(vehicle)) ? "พรีรันเนอร์" : "";
-  const lead = [displayName(vehicle, titleSpecs(vehicle), false), prerunner, vehicle.year > 0 ? `ปี ${vehicle.year}` : "", "มือสอง"].filter(Boolean).join(" ");
+  const lead = [displayName(vehicle, titleSpecs(vehicle), false), prerunner, vehicle.year > 0 ? `ปี ${vehicle.year}` : ""].filter(Boolean).join(" ");
   const facts = [
     vehicle.status === "reserved" ? "ติดจอง" : "",
     vehicle.salePrice !== undefined ? `ราคา ${number.format(vehicle.salePrice)} บาท` : "",
@@ -104,21 +110,22 @@ export function vehicleMetaDescription(vehicle: PublicVehicleListing) {
     vehicle.color ? `สี${vehicle.color}` : "",
     isCashOnlyListing(vehicle) ? "ขายเงินสดเท่านั้น" : ""
   ].filter(Boolean);
-  return `${lead} ${facts.join(" ")} ที่ พี.ดี.คาร์เซ็นเตอร์ นครปฐม นัดดูรถทาง LINE @pdcar หรือโทร 084-007-9122`.replace(/\s+/g, " ").trim();
+  return `${lead} รถมือสอง นครปฐม ${facts.join(" ")} ที่ พี.ดี.คาร์เซ็นเตอร์ นัดดูรถทาง LINE @pdcar หรือโทร 084-007-9122`.replace(/\s+/g, " ").trim();
 }
 
 export function vehicleIntro(vehicle: PublicVehicleListing, photoCount: number) {
-  const sentences = [
-    displayName(vehicle, headingSpecs(vehicle), false),
-    vehicle.year > 0 ? `ปี ${vehicle.year}` : "",
-    vehicle.mileage !== undefined ? `คันนี้เลขไมล์ ${number.format(vehicle.mileage)} กม.` : "",
-    vehicle.fuelType ? `เครื่อง ${vehicle.fuelType}` : "",
+  const name = [displayName(vehicle, headingSpecs(vehicle), false), vehicle.year > 0 ? `ปี ${vehicle.year}` : ""].filter(Boolean).join(" ");
+  const facts = [
+    vehicle.status === "reserved" ? "ติดจอง" : "",
+    vehicle.status !== "reserved" && vehicle.salePrice !== undefined ? `ราคา ${number.format(vehicle.salePrice)} บาท` : "",
+    vehicle.mileage !== undefined ? `เลขไมล์ ${number.format(vehicle.mileage)} กม.` : "",
+    vehicle.fuelType ? `เครื่อง${vehicle.fuelType}` : "",
     vehicle.transmission ? `เกียร์${vehicle.transmission}` : "",
     vehicle.color ? `สี${vehicle.color}` : "",
-    photoCount > 0 ? `ดูรูปจริง ${number.format(photoCount)} ภาพด้านบน` : "",
-    "นัดชมรถได้ที่ร้านนครปฐม"
+    isCashOnlyListing(vehicle) ? "ขายเงินสดเท่านั้น" : "",
+    photoCount > 0 ? `ดูรูปจริง ${number.format(photoCount)} ภาพ` : ""
   ].filter(Boolean);
-  return sentences.join(" ");
+  return `${name} รถมือสอง นครปฐม${facts.length ? ` ${facts.join(" ")}` : ""} นัดชมรถได้ที่ร้าน`.replace(/\s+/g, " ").trim();
 }
 
 const repeatedBenefitLine = /ฟรีโปรแกรม\s*car\s*spa|ฟรีบริการตรวจเช็กช่วงล่าง|รับประกันไม่มีชนหนัก|ฟรีค่าธรรมเนียมการโอน|ภาษี\s*\/\s*พ\.?\s*ร\.?\s*บ|มีบริการเงินสด\s*\/\s*เงินผ่อน|ฟรีประกันเครื่องยนต์|ช่วยเหลือฉุกเฉิน|ฟรีประกันประเภท\s*2/i;

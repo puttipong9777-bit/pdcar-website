@@ -183,7 +183,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ identi
         <div className="vehicle-video"><iframe src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(vehicle.youtubeVideoId)}?playsinline=1&rel=0`} title={`วิดีโอ ${vehicle.title}`} loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen /></div>
       </section> : null}
 
-      <StandardBenefits headingLevel="h2" />
+      <StandardBenefits headingLevel="h2" cashOnly={cashOnly} />
 
       <section className="vehicle-detail-notes" aria-label="รายละเอียดและเงื่อนไขรถ">
         {listingDescription ? <details className="vehicle-description">

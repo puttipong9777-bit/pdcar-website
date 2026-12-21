@@ -1,3 +1,4 @@
+import { publishedArticles } from "@/lib/published-articles";
 import type { PublicVehicleListing } from "@/lib/types";
 
 const baseUrl = "https://www.pdcarcenter.com";
@@ -20,6 +21,12 @@ export function sitemapXml(vehicles: PublicVehicleListing[]) {
     { url: `${baseUrl}/about`, changeFrequency: "monthly", priority: "0.6", lastModified: "2026-12-10T00:00:00.000Z" },
     { url: `${baseUrl}/videos`, changeFrequency: "weekly", priority: "0.5", lastModified: "2026-12-10T00:00:00.000Z" },
     { url: `${baseUrl}/articles`, changeFrequency: "daily", priority: "0.8" },
+    ...publishedArticles.map((article) => ({
+      url: `${baseUrl}/articles/${article.slug}`,
+      changeFrequency: "monthly",
+      priority: "0.7",
+      lastModified: article.publishedAt
+    })),
     ...vehicles.map((vehicle) => ({
       url: `${baseUrl}/cars/${encodeURIComponent(vehicle.slug)}`,
       changeFrequency: "weekly",
