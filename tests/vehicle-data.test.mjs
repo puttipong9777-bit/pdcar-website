@@ -97,3 +97,27 @@ test("missing public configuration is reported as unavailable rather than empty 
   assert.equal(result.status, "unavailable");
   assert.equal(result.source, "not_configured");
 });
+
+test("arrival previews retain only public identity until ERP releases the sale listing", async () => {
+  process.env.NEXT_PUBLIC_SUPABASE_URL = "https://example.supabase.co";
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = "public-test-key";
+  const row = { car_id:"PD0105", brand:"Toyota", model:"Hilux", year:2021, color:"แดง",
+    sale_price:555000, listing_down_payment:15000, public_description:"PRIVATE",
+    photos:[{fileId:"PRIVATE"}], vertical_video:{youtubeVideoId:"PRIVATE"} };
+  for (const status of ["new_arrival","waiting_repair","reserved","available"]) {
+    response = { error:null, data:[{...row,status,is_arrival_preview:status!=="available"}] };
+    const {vehicles:[v]} = await vehicleData.getPublicVehicles();
+    assert.equal(v.carId,"PD0105");
+    if (status==="available") {
+      assert.equal(v.salePrice,555000);
+      assert.equal(v.photos.length,1);
+    } else {
+      assert.equal(v.arrivalStatus,status);
+      assert.equal(v.status,status==="reserved" ? "reserved" : "incoming");
+      assert.equal(v.color,"แดง");
+      assert.equal(v.salePrice,undefined);
+      assert.equal(v.downPayment,undefined);
+      assert.ok(!JSON.stringify(v).includes("PRIVATE"));
+    }
+  }
+});

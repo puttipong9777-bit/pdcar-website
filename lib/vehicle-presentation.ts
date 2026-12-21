@@ -172,7 +172,7 @@ export function inStockSuggestions(vehicles: PublicVehicleListing[], limit = 3) 
 
 export function relatedVehicles(vehicle: PublicVehicleListing, vehicles: PublicVehicleListing[], limit = 3) {
   return vehicles
-    .filter((candidate) => candidate.carId !== vehicle.carId)
+    .filter((candidate) => candidate.status !== "incoming" && candidate.carId !== vehicle.carId)
     .map((candidate, index) => ({
       candidate,
       index,

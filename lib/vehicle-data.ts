@@ -145,9 +145,10 @@ async function fetchPublicVehicles(): Promise<VehicleDataResult> {
   let error: unknown;
   try {
     const response = await supabase
-      .from("public_vehicle_listings")
+      .from("public_showroom")
       .select("*")
       .order("website_featured", { ascending: false })
+      .order("website_published_at", { ascending: false, nullsFirst: false })
       .order("updated_at", { ascending: false });
     data = response.data as PublicVehicleRow[] | null;
     error = response.error;
@@ -164,9 +165,19 @@ async function fetchPublicVehicles(): Promise<VehicleDataResult> {
   }
 
   const vehicles = (data ?? []).flatMap((row) => {
-    if (row.website_published === false || (row.status !== "available" && row.status !== "reserved") || !text(row.car_id)) return [];
+    if (row.website_published === false || !text(row.car_id)) return [];
+    if (row.status === "new_arrival" || row.status === "waiting_repair" ||
+        (row.status === "reserved" && row.is_arrival_preview === true)) {
+      const { car_id, brand, model, variant, year, color, website_slug, updated_at } = row;
+      const preview = mapVehicle({ car_id, brand, model, variant, year, color, website_slug, updated_at });
+      preview.status = row.status === "reserved" ? "reserved" : "incoming";
+      preview.arrivalStatus = row.status;
+      return [preview];
+    }
+    if (row.status !== "available" && row.status !== "reserved") return [];
     return [mapVehicle(row)];
   });
+  vehicles.sort((a,b) => Number(Boolean(b.arrivalStatus)) - Number(Boolean(a.arrivalStatus)));
   return { vehicles, source: "supabase" };
 }
 

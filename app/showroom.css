@@ -198,3 +198,10 @@
   .discovery-copy h1, .discovery-photo-base { animation: none; }
   .discovery-spotlight { display: none; }
 }
+
+.arrival-art { display:grid; grid-template-rows:minmax(0,1fr) auto; height:100%; max-height:520px; background:#f2f6fb; color:#173456; text-align:center; }
+.arrival-art img { width:100%; height:100%; object-fit:contain; min-height:0; }
+.arrival-art span { display:flex; justify-content:center; align-items:center; gap:8px; font-size:14px; padding:0 8px 32px; }
+.arrival-art i { width:42px; height:14px; border:1px solid #9baabd; border-radius:4px; }
+.catalog-status.incoming { color:#a5162b; }
+.arrival-note { font-weight:700; color:#153859; }

@@ -1,5 +1,7 @@
 import { ArrowLeft, CalendarDays, Fuel, Gauge, MessageCircle, Palette, Phone, Settings2 } from "lucide-react";
 import type { Metadata } from "next";
+import { ArrivalArt } from "@/components/arrival-art";
+import { arrivalLabel } from "@/lib/arrival";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -30,6 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ identifie
 
   const { vehicle } = lookup;
   const heading = vehiclePublicHeading(vehicle);
+  if (vehicle.arrivalStatus) return { title: heading, description: arrivalLabel(vehicle.arrivalStatus), alternates: { canonical: `/cars/${encodeURIComponent(vehicle.slug)}` } };
   const title = vehicleSeoTitle(vehicle);
   const description = vehicleMetaDescription(vehicle);
   return {
@@ -70,6 +73,22 @@ export default async function VehiclePage({ params }: { params: Promise<{ identi
   const vehicleUrl = `https://www.pdcarcenter.com/cars/${encodeURIComponent(vehicle.slug)}`;
   const lineUrl = getVehicleAppointmentUrl(vehicle, vehicleUrl);
   const heading = vehiclePublicHeading(vehicle);
+  if (vehicle.arrivalStatus) return (
+    <main className="detail-page">
+      <Link className="back-link" href="/#inventory"><ArrowLeft size={18} />กลับไปดูรถทั้งหมด</Link>
+      <div className="detail-layout">
+        <ArrivalArt vehicle={vehicle} />
+        <aside className="vehicle-summary">
+          <span className="status-badge">รถเข้าใหม่</span>
+          <p className="car-id">{vehicle.carId}</p>
+          <h1>{heading}</h1>
+          <p>ปี {vehicle.year} {vehicle.color}</p>
+          <p className="arrival-note">{arrivalLabel(vehicle.arrivalStatus)}</p>
+          <a className="line-action full" href={lineUrl} data-analytics="line_click" data-analytics-car={vehicle.carId} data-analytics-placement="card"><MessageCircle size={19} />สอบถามล่วงหน้าทาง LINE</a>
+        </aside>
+      </div>
+    </main>
+  );
   const gallery = vehicle.photos.length
     ? vehicle.photos
     : vehicle.coverImageUrl
