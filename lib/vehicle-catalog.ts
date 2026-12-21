@@ -5,7 +5,7 @@ export type CatalogSort = "recommended" | "price-asc" | "price-desc" | "year-des
 export type CatalogFilters = { query: string; brand: string; year: string; maxPrice: string; status: "all" | PublicVehicleStatus; sort: CatalogSort };
 export const defaultCatalogFilters: CatalogFilters = { query: "", brand: "all", year: "all", maxPrice: "all", status: "all", sort: "recommended" };
 const catalogPrices = new Set(["300000", "500000", "800000", "1000000", "1500000"]);
-const catalogStatuses = new Set<CatalogFilters["status"]>(["all", "available", "reserved"]);
+const catalogStatuses = new Set<CatalogFilters["status"]>(["all", "incoming", "available", "reserved"]);
 const catalogSorts = new Set<CatalogSort>(["recommended", "price-asc", "price-desc", "year-desc"]);
 
 export function brandKey(brand: string): string {

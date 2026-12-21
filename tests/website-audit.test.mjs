@@ -28,7 +28,7 @@ test("reserved vehicle schema and contact context match the public status", () =
   assert(detail.includes('"https://schema.org/OutOfStock"'));
   assert(!detail.includes('"https://schema.org/LimitedAvailability"'));
   assert(detail.includes("รถคันนี้ติดจอง"));
-  assert.equal((detail.match(/href=\{lineUrl\}[^>]*data-analytics="line_click"[^>]*data-analytics-car=\{vehicle.carId\}/g) || []).length, 2);
+  assert.equal((detail.match(/href=\{lineUrl\}[^>]*data-analytics="line_click"[^>]*data-analytics-car=\{vehicle.carId\}/g) || []).length, 3);
 });
 
 test("all global phone and LINE links are measured without a persistent visitor id", () => {

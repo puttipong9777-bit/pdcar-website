@@ -23,7 +23,7 @@ export default async function VehicleNotFound() {
     carId: vehicle.carId,
     slug: vehicle.slug,
     heading: vehiclePublicHeading(vehicle),
-    status: vehicle.status,
+    status: vehicle.status === "reserved" ? "reserved" as const : "available" as const,
     priceLabel: vehicle.salePrice !== undefined ? price.format(vehicle.salePrice) : "สอบถามราคา",
     coverImageUrl: vehicle.coverImageUrl
   })) : [];

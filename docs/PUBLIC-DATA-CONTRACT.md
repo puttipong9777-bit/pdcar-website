@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | `carId` | `car_id` | Primary key ร่วมกับ ERP |
 | `slug` | `website_slug` | URL ของรถ |
-| `status` | `status` | เฉพาะ available/reserved |
+| `status` | `status` | available, reserved, new_arrival, waiting_repair |
 | `title` | `website_title` | ถ้าว่างใช้ brand/model/year |
 | `salePrice` | `sale_price` | ราคาขาย ไม่ใช่ต้นทุน |
 | `downPayment` | `listing_down_payment` | ข้อมูลประกาศ |
@@ -27,3 +27,11 @@ Source review ของ ERP ยืนยันเพียงพฤติกร�
 หาก Public View ยังไม่มี YouTube Shorts ที่เผยแพร่สำเร็จ เว็บไซต์จะแสดงภาพรถพร้อมข้อความ `คลิปกำลังมา` แทน โดยไม่เปิดไฟล์ต้นฉบับจาก Google Drive
 
 การเปลี่ยนชื่อหรือชนิดฟิลด์ต้องแก้พร้อมกันใน SQL view, `lib/types.ts`, `lib/vehicle-data.ts` และเอกสารนี้
+
+## รถเข้าใหม่
+
+ติดตั้ง migration `20261221100000_purchase_showroom.sql` จาก ERP ก่อนเปิดใช้เว็บและเมนู LINE รุ่นนี้
+ทั้งสองช่องทางอ่าน `public_showroom` ซึ่งรวมประกาศขายเดิมกับข้อมูลรถที่ซื้อสำเร็จหลังติดตั้ง
+ระบบแสดง `new_arrival` และ `waiting_repair` ในหมวด incoming โดยใช้ภาพประกอบเท่านั้น
+การตรวจสิทธิ์รูปจริงยังอ่าน `public_vehicle_listings` เสมอ
+ไฟล์ `/images/arrival-{car,pickup,suv,van}.png` ใช้ร่วมกับ LINE และสร้างใหม่ได้ด้วย `node scripts/arrival-art.mjs`

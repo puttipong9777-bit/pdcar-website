@@ -141,7 +141,7 @@ const mock = http.createServer((request, response) => {
     return;
   }
   response.writeHead(200, { "Content-Range": "0-1/2", "Content-Type": "application/json" });
-  response.end(JSON.stringify(request.url?.includes("public_vehicle_listings") ? fixture() : []));
+  response.end(JSON.stringify(request.url?.includes("public_showroom") ? fixture() : []));
 });
 await new Promise((resolveListen) => mock.listen(mockPort, "127.0.0.1", resolveListen));
 

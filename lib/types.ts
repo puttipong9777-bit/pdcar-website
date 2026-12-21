@@ -1,4 +1,4 @@
-export type PublicVehicleStatus = "available" | "reserved";
+export type PublicVehicleStatus = "available" | "reserved" | "incoming";
 
 export type PublicVehiclePhoto = {
   fileId: string;
@@ -11,6 +11,7 @@ export type PublicVehicleListing = {
   carId: string;
   slug: string;
   status: PublicVehicleStatus;
+  arrivalStatus?: "new_arrival" | "waiting_repair";
   brand: string;
   model: string;
   variant?: string;

@@ -1,6 +1,8 @@
 "use client";
 
 import { ArrowDownUp, ArrowUpRight, CarFront, ChevronLeft, ChevronRight, Gauge, Images, MoveHorizontal, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
+import { ArrivalArt } from "@/components/arrival-art";
+import { arrivalLabel } from "@/lib/arrival";
 import Image from "next/image";
 import Link from "next/link";
 import { type PointerEvent as ReactPointerEvent, useEffect, useMemo, useRef, useState } from "react";
@@ -96,10 +98,10 @@ function VehicleCard({ vehicle }: { vehicle: PublicVehicleListing }) {
           event.preventDefault();
           suppressPhotoLink.current = false;
         }}>
-          {photos[activeIndex] ? <Image key={photos[activeIndex]} src={photos[activeIndex]} alt={`${vehicle.title} ภาพที่ ${activeIndex + 1}`} fill sizes="(max-width: 620px) 100vw, (max-width: 1100px) 46vw, 410px" draggable={false} /> : <div className="image-placeholder"><CarFront size={46} /><span>กำลังเพิ่มรูปภาพ</span></div>}
+          {vehicle.arrivalStatus ? <ArrivalArt vehicle={vehicle} /> : photos[activeIndex] ? <Image key={photos[activeIndex]} src={photos[activeIndex]} alt={`${vehicle.title} ภาพที่ ${activeIndex + 1}`} fill sizes="(max-width: 620px) 100vw, (max-width: 1100px) 46vw, 410px" draggable={false} /> : <div className="image-placeholder"><CarFront size={46} /><span>กำลังเพิ่มรูปภาพ</span></div>}
         </Link>
         {photos.length > 1 && !galleryUsed ? <span className="catalog-swipe-hint" aria-hidden="true"><MoveHorizontal size={16} />ปัดซ้าย–ขวาดูรูป</span> : null}
-        <span className={`catalog-status ${vehicle.status}`}><span />{vehicle.status === "reserved" ? "ติดจอง" : "พร้อมขาย"}</span>
+        <span className={`catalog-status ${vehicle.status}`}><span />{vehicle.arrivalStatus ? "รถเข้าใหม่" : vehicle.status === "reserved" ? "ติดจอง" : "พร้อมขาย"}</span>
         {photos.length > 1 ? <div className="catalog-photo-controls" role="group" aria-label={`รูปภาพ ${vehicle.title}`}>
           <button type="button" onClick={() => changePhoto(-1)} aria-label={`ภาพก่อนหน้าของ ${vehicle.title}`}><ChevronLeft size={18} /></button>
           <span aria-live="polite" aria-atomic="true"><Images size={14} />{activeIndex + 1} / {photos.length}</span>
@@ -116,10 +118,10 @@ function VehicleCard({ vehicle }: { vehicle: PublicVehicleListing }) {
           {vehicle.fuelType ? <span className="catalog-spec-secondary">{vehicle.fuelType}</span> : null}
         </div>
         <div className="catalog-price">
-          <div><small>ราคาขาย</small><strong>{vehicle.salePrice !== undefined ? <>{number.format(vehicle.salePrice)} <span>บาท</span></> : "สอบถามราคา"}</strong></div>
+          {vehicle.arrivalStatus ? <span className="arrival-note">{arrivalLabel(vehicle.arrivalStatus)}</span> : <div><small>ราคาขาย</small><strong>{vehicle.salePrice !== undefined ? <>{number.format(vehicle.salePrice)} <span>บาท</span></> : "สอบถามราคา"}</strong></div>}
           <Link href={href} className="catalog-open" aria-label={`ดูรายละเอียด ${vehicle.title}`}><ArrowUpRight size={23} /></Link>
         </div>
-        <p className="catalog-installment">{isExplicitCashOnly(vehicle) ? "ขายเงินสดเท่านั้น" : vehicle.monthlyPayment !== undefined ? <><span>ผ่อน {number.format(vehicle.monthlyPayment)} บ./เดือน</span>{financeAssumptions ? <small>โดยประมาณ: {financeAssumptions}</small> : null}<small>{financeEligibilityText} {financeInstallmentNote}</small></> : "สอบถามเงื่อนไขการซื้อกับร้าน"}</p>
+        <p className="catalog-installment">{vehicle.arrivalStatus ? <Link href={href}>สอบถามรถคันนี้ล่วงหน้า</Link> : isExplicitCashOnly(vehicle) ? "ขายเงินสดเท่านั้น" : vehicle.monthlyPayment !== undefined ? <><span>ผ่อน {number.format(vehicle.monthlyPayment)} บ./เดือน</span>{financeAssumptions ? <small>โดยประมาณ: {financeAssumptions}</small> : null}<small>{financeEligibilityText} {financeInstallmentNote}</small></> : "สอบถามเงื่อนไขการซื้อกับร้าน"}</p>
       </div>
     </article>
   );
@@ -160,7 +162,7 @@ export function CatalogBrowser({ vehicles }: { vehicles: PublicVehicleListing[] 
         <label className="catalog-search"><Search size={20} aria-hidden="true" /><span className="sr-only">ค้นหารถ</span><input value={filters.query} onChange={(event) => update("query", event.target.value)} placeholder="ค้นหารุ่น ปี หรือรหัสรถ" type="search" /></label>
         <label className="catalog-select"><span>งบประมาณ</span><select value={filters.maxPrice} onChange={(event) => update("maxPrice", event.target.value)}><option value="all">ทุกราคา</option>{[300000, 500000, 800000, 1000000, 1500000].map((value) => <option key={value} value={String(value)}>ไม่เกิน {number.format(value)} บาท</option>)}</select></label>
         <label className="catalog-select"><span>ปีรถ</span><select value={filters.year} onChange={(event) => update("year", event.target.value)}><option value="all">ทุกปี</option>{years.map((year) => <option key={year} value={String(year)}>{year}</option>)}</select></label>
-        <label className="catalog-select"><span>สถานะรถ</span><select value={filters.status} onChange={(event) => update("status", event.target.value as CatalogFilters["status"])}><option value="all">ทุกสถานะ</option><option value="available">พร้อมขาย</option><option value="reserved">ติดจอง</option></select></label>
+        <label className="catalog-select"><span>สถานะรถ</span><select value={filters.status} onChange={(event) => update("status", event.target.value as CatalogFilters["status"])}><option value="all">ทุกสถานะ</option><option value="incoming">รถเข้าใหม่</option><option value="available">พร้อมขาย</option><option value="reserved">ติดจอง</option></select></label>
       </div>
       <div className="catalog-toolbar">
         <div className="catalog-result" aria-live="polite" aria-atomic="true"><SlidersHorizontal size={16} /><span>พบรถ <strong>{number.format(filtered.length)}</strong> คัน</span>{hasFilters ? <button type="button" onClick={() => setFilters(defaultCatalogFilters)}><X size={15} />ล้างตัวกรอง</button> : null}</div>
