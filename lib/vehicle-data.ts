@@ -166,17 +166,18 @@ async function fetchPublicVehicles(): Promise<VehicleDataResult> {
 
   const vehicles = (data ?? []).flatMap((row) => {
     if (row.website_published === false || !text(row.car_id)) return [];
-    if (row.status === "new_arrival" || row.status === "waiting_repair") {
+    if (row.status === "new_arrival" || row.status === "waiting_repair" ||
+        (row.status === "reserved" && row.is_arrival_preview === true)) {
       const { car_id, brand, model, variant, year, color, website_slug, updated_at } = row;
       const preview = mapVehicle({ car_id, brand, model, variant, year, color, website_slug, updated_at });
-      preview.status = "incoming";
+      preview.status = row.status === "reserved" ? "reserved" : "incoming";
       preview.arrivalStatus = row.status;
       return [preview];
     }
     if (row.status !== "available" && row.status !== "reserved") return [];
     return [mapVehicle(row)];
   });
-  vehicles.sort((a,b) => Number(b.status === "incoming") - Number(a.status === "incoming"));
+  vehicles.sort((a,b) => Number(Boolean(b.arrivalStatus)) - Number(Boolean(a.arrivalStatus)));
   return { vehicles, source: "supabase" };
 }
 

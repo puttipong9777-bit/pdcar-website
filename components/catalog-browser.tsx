@@ -101,7 +101,7 @@ function VehicleCard({ vehicle }: { vehicle: PublicVehicleListing }) {
           {vehicle.arrivalStatus ? <ArrivalArt vehicle={vehicle} /> : photos[activeIndex] ? <Image key={photos[activeIndex]} src={photos[activeIndex]} alt={`${vehicle.title} ภาพที่ ${activeIndex + 1}`} fill sizes="(max-width: 620px) 100vw, (max-width: 1100px) 46vw, 410px" draggable={false} /> : <div className="image-placeholder"><CarFront size={46} /><span>กำลังเพิ่มรูปภาพ</span></div>}
         </Link>
         {photos.length > 1 && !galleryUsed ? <span className="catalog-swipe-hint" aria-hidden="true"><MoveHorizontal size={16} />ปัดซ้าย–ขวาดูรูป</span> : null}
-        <span className={`catalog-status ${vehicle.status}`}><span />{vehicle.arrivalStatus ? "รถเข้าใหม่" : vehicle.status === "reserved" ? "ติดจอง" : "พร้อมขาย"}</span>
+        <span className={`catalog-status ${vehicle.status}`}><span />{vehicle.status === "reserved" ? "ติดจอง" : vehicle.arrivalStatus ? "รถเข้าใหม่" : "พร้อมขาย"}</span>
         {photos.length > 1 ? <div className="catalog-photo-controls" role="group" aria-label={`รูปภาพ ${vehicle.title}`}>
           <button type="button" onClick={() => changePhoto(-1)} aria-label={`ภาพก่อนหน้าของ ${vehicle.title}`}><ChevronLeft size={18} /></button>
           <span aria-live="polite" aria-atomic="true"><Images size={14} />{activeIndex + 1} / {photos.length}</span>

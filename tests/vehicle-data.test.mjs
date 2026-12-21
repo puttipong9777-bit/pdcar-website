@@ -104,8 +104,8 @@ test("arrival previews retain only public identity until ERP releases the sale l
   const row = { car_id:"PD0105", brand:"Toyota", model:"Hilux", year:2021, color:"แดง",
     sale_price:555000, listing_down_payment:15000, public_description:"PRIVATE",
     photos:[{fileId:"PRIVATE"}], vertical_video:{youtubeVideoId:"PRIVATE"} };
-  for (const status of ["new_arrival","waiting_repair","available"]) {
-    response = { error:null, data:[{...row,status}] };
+  for (const status of ["new_arrival","waiting_repair","reserved","available"]) {
+    response = { error:null, data:[{...row,status,is_arrival_preview:status!=="available"}] };
     const {vehicles:[v]} = await vehicleData.getPublicVehicles();
     assert.equal(v.carId,"PD0105");
     if (status==="available") {
@@ -113,7 +113,7 @@ test("arrival previews retain only public identity until ERP releases the sale l
       assert.equal(v.photos.length,1);
     } else {
       assert.equal(v.arrivalStatus,status);
-      assert.equal(v.status,"incoming");
+      assert.equal(v.status,status==="reserved" ? "reserved" : "incoming");
       assert.equal(v.color,"แดง");
       assert.equal(v.salePrice,undefined);
       assert.equal(v.downPayment,undefined);

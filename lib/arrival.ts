@@ -32,6 +32,7 @@ export function arrivalArt(model: string, color = "") {
   };
 }
 export function arrivalLabel(status: string) {
+  if (status === "reserved") return "ติดจอง";
   return status === "new_arrival"
     ? "รถกำลังจะเข้า"
     : "อยู่ระหว่างตรวจเช็กและปรับสภาพ";

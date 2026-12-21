@@ -11,7 +11,7 @@ export type PublicVehicleListing = {
   carId: string;
   slug: string;
   status: PublicVehicleStatus;
-  arrivalStatus?: "new_arrival" | "waiting_repair";
+  arrivalStatus?: "new_arrival" | "waiting_repair" | "reserved";
   brand: string;
   model: string;
   variant?: string;
